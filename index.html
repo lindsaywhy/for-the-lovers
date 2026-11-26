@@ -150,6 +150,11 @@ a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center;
 .care-link{position:relative;z-index:1;align-self:flex-start;background:none;border:0;padding:4px 0;color:inherit;opacity:.8;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
 .care-guide .cg-sec h4{margin:0 0 4px;font-family:var(--display);font-size:17px;font-weight:400}
 .care-guide .cg-sec p{margin:0;font-size:15px;line-height:1.5}
+.rt-card.confirm{border-color:var(--rose)}
+.rt-card.no{border-color:var(--amber)}
+.pt-confirm{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.lite-bg{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:60}
+.lite-sheet{background:var(--bg2,#132a20);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
 .alert-ask{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;border:1px dashed var(--rose);background:#f4a6bf0d}
 .al-row{display:flex;gap:10px;align-items:flex-start}
 .al-dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:#ffffff33;box-shadow:0 0 0 3px #ffffff10}
@@ -834,7 +839,7 @@ function notifyOther(tag, body, gap, remind){
   last[tag]=now; lsSet("ftl_ping",last); pushSend(o, "For the Lovers", body, tag, remind);
 }
 /* Deep links: a tapped alert (or a Home row) opens the exact game it's about. */
-const GO_MAP = {ttl:"ttl",ttlg:"ttl",story:"ttl",askstory:"ttl",td:"td",tda:"td",tdr:"td",dice:"dice",dicer:"dice",wyr:"wyr",mm:"match",did:"match"};
+const GO_MAP = {rt:"td",rta:"td",rtc:"td",rtf:"td",dz:"dice",dza:"dice",dzr:"dice",ttl:"ttl",ttlg:"ttl",story:"ttl",askstory:"ttl",td:"td",tda:"td",tdr:"td",dice:"dice",dicer:"dice",wyr:"wyr",mm:"match",did:"match"};
 function goTo(tag){
   if(!tag) return;
   if(tag==="cards"){ if(!me){ askWho(); return; } tab="play"; }
@@ -1508,7 +1513,7 @@ function gPing(k, v){
   const wait=(field, body)=>({chk:{key:"games", field, absent:true}, body});
   if(kind==="ttl") notifyOther("ttl", `${M} left you a Cap or Facts 🧢 Two facts, one cap. Find it.`, 60, wait(`ttlg|${id}`, `${M}'s Cap or Facts is still sitting there 🧢`));
   else if(kind==="ttlg") notifyOther("ttlg", `${M} took a guess on your Cap or Facts 👀 See if they got you.`);
-  else if(kind==="td") notifyOther("td", v.type==="dare" ? `${M} sent you a dare 😈 You running it or nah?` : `${M} sent you a truth. Be honest 👀`, 60, wait(`tda|${id}`, `That ${v.type==="dare"?"dare":"truth"} from ${M} is still waiting on you 😈`));
+  else if(kind==="td") notifyOther("td", v.custom ? `${M} sent you ${v.type==="dare"?"a dare":"a truth"} of ${hisHer(me)} own 😈` : v.type==="dare" ? `${M} sent you a dare 😈 You running it or nah?` : `${M} sent you a truth. Be honest 👀`, 60, wait(`tda|${id}`, `That ${v.type==="dare"?"dare":"truth"} from ${M} is still waiting on you 😈`));
   else if(kind==="tda") notifyOther("tda", `${M} ran it. Go see 👀`);
   else if(kind==="tdr") notifyOther("tdr", v.text ? `${M} replied: “${String(v.text).slice(0,60)}”` : `${M} reacted to your answer ${v.r||""}`.trim());
   else if(kind==="dice") notifyOther("dice", `${M} rolled the dice 🎲 Come see what came up.`);
@@ -1518,6 +1523,13 @@ function gPing(k, v){
     if(v.v===1 && theirs && theirs.v===1) notifyOther("mm", `It's a match 🔥 You both want: ${x.t}`, 5);
     else notifyOther("mm", `${M} been swiping Same Page. Catch up and see what matches 🔥`, 1800); }
   else if(kind==="did") notifyOther("did", `${M} checked one off Our List 🔥`);
+  else if(kind==="rt") notifyOther("td", `${M} picked ${v.type==="dare"?"dare 😈":"truth 👀"} in Run It. You'll confirm it.`, 5);
+  else if(kind==="rta"){ const x=gGet(`rt|${id}`)||{}; notifyOther("td", x.type==="truth" ? `${M} answered ${hisHer(me)} truth. Does it count? 👀` : `${M} says ${heShe(me)} did ${hisHer(me)} dare. Confirm it 👀`, 5, wait(`rtc|${id}`, `${M} is still waiting on you to confirm 👀`)); }
+  else if(kind==="rtc") notifyOther("td", v.ok ? `${M} confirmed ✔️ +2 ♥ for you. ${hisHer(me)==="his"?"His":"Her"} turn to pick.` : `${M} said that didn't count 😂 Redo it or take the L.`, 5);
+  else if(kind==="rtf") notifyOther("td", `${M} took the L. Your turn: truth or dare?`, 5);
+  else if(kind==="dz") notifyOther("dice", `${M} rolled for you 🎲 ${(v.roll||[]).join(" · ")}. Show ${himHerOf(me)} how.`, 5, wait(`dza|${id}`, `${M}'s roll is still waiting on you 🎲`));
+  else if(kind==="dza") notifyOther("dice", `${M} showed you how 🎲 Rate it.`, 5);
+  else if(kind==="dzr") notifyOther("dice", v.r==="fire" ? `${M} gave your move a 🔥 Your turn to roll.` : `${M} wants it again, but better 😏`, 5);
   else if(kind==="story") notifyOther("story", `${M} told you the story 📖`);
   else if(kind==="askstory") notifyOther("story", `${M} wants the story behind your Cap or Facts 📖`, 60, wait(`story|${id}`, `${M} is still waiting on that story 📖`));
 }
@@ -1529,8 +1541,8 @@ const EARN = {
   cards:"1 \u2665 per card in Slow Jams, 2 in Catching Feelings, 3 after that. +1 for guessing right.",
   match:"+1 \u2665 for every 5 you answer. +2 \u2665 for every match. +2 \u2665 each when you check one off Our List.",
   wyr:"+1 \u2665 for every pick. +1 more when you both pick the same.",
-  td:"+2 \u2665 for answering a truth or doing a dare. +1 \u2665 when they answer yours, +1 when they react to yours.",
-  dice:"+1 \u2665 for every roll you send. +1 \u2665 when they react.",
+  td:"+2 \u2665 when they confirm you ran it. Taking the L costs 1 \u2665.",
+  dice:"+1 \u2665 for every roll. +2 \u2665 when they rate your move \ud83d\udd25.",
   ttl:"+2 \u2665 for catching the cap. +2 \u2665 when your cap gets past them. +1 \u2665 for telling the story."
 };
 function earnLine(id){ return $("div",{class:"earn",text:EARN[id]}); }
@@ -1558,7 +1570,7 @@ const TOT_LABEL={1:"Agree",0:"Disagree",2:"Maybe"};
 function wyrList(){ const m=gMode("wyr","both"); return WYR.filter(q=>G_OK(q.tags) && (m==="both" || (m==="sweet") === q.sweet)); }
 const wyrAns = (q,k) => gGet(`wyr|${q.id}|${k}`);
 let totReveal=null;
-function wyrPick(q,c){ gSet(`wyr|${q.id}|${me}`, {c, at:Date.now()}); payOnce(`wyrpick|${q.id}`,1,""); const o=wyrAns(q,other(me)); if(o){ wyrPay(q); totReveal={q, m:c, o:o.c, at:Date.now()}; } render(); }
+function wyrPick(q,c){ gSet(`wyr|${q.id}|${me}`, {c, at:Date.now()}); payOnce(`wyrpick|${q.id}`,1,""); const o=wyrAns(q,other(me)); if(o){ wyrPay(q); totGuess={q, m:c}; } render(); }
 function wyrPay(q){
   const paid=lsGet("ftl_wyrpaid",[]); if(paid.includes(q.id)) return;
   const m=wyrAns(q,me), o=wyrAns(q,other(me)); if(!m||!o) return;
@@ -1579,16 +1591,21 @@ function viewWYR(){
   if(totReveal && Date.now()-totReveal.at<60e3){ const r=totReveal, same=r.m===r.o;
     out.push($("div",{class:"tot-reveal"+(same?" same":"")},
       $("div",{class:"eyebrow",text: same ? "Same page 🔥" : "Not quite"}),
+      r.guess!==undefined ? $("div",{class:"muted",style:"font-size:13px",text: r.right ? `You called it ✔️ +1 ♥` : `You guessed ${TOT_LABEL[r.guess]}. Missed it.`}) : null,
       $("div",{class:"tot-q",text:r.q.t}),
       $("div",{class:"tot-ans"},$("span",{text:`You: ${TOT_LABEL[r.m]}`}),$("span",{text:`${partner}: ${TOT_LABEL[r.o]}`})),
-      !same ? $("div",{class:"muted",style:"font-size:13px",text:`Ask ${them} about it 😏`}) : null,
+      !same ? $("div",{class:"muted",style:"font-size:13px",text:`Next call, defend your answer 😏`}) : null,
       $("button",{class:"btn small ghost",style:"align-self:flex-end","aria-label":"Dismiss",onclick:()=>{ totReveal=null; render(); },text:"Got it"})));
   }
-  if(next){
+  if(totGuess){
+    out.push($("div",{class:"form tot-card"},$("div",{class:"eyebrow",text:`Before you see it`}),$("p",{class:"wq tot-text",text:totGuess.q.t}),
+      $("p",{style:"margin:0;text-align:center;font-weight:600",text:`What do you think ${partner} said?`}),
+      $("div",{class:"tot-btns"},$("button",{class:"btn wbig",onclick:()=>wyrGuess(0),text:"Nah"}),$("button",{class:"btn wbig",onclick:()=>wyrGuess(2),text:"Maybe"}),$("button",{class:"btn primary wbig",onclick:()=>wyrGuess(1),text:"Agree"}))));
+  } else if(next){
     const card=$("div",{class:"form tot-card"},
       $("div",{class:"eyebrow",text:`This or that · ${L.filter(q=>!wyrAns(q,me)).length} left`}),
       $("p",{class:"wq tot-text",text:next.t}),
-      wyrAns(next,other(me)) ? $("p",{class:"muted",style:"margin:0;font-size:13px;text-align:center",text:`${partner} already swiped this one.`}) : null,
+      wyrAns(next,other(me)) ? $("p",{class:"muted",style:"margin:0;font-size:13px;text-align:center",text:`${partner} already swiped this one. Then guess what ${heShe(other(me))} said.`}) : null,
       $("div",{class:"tot-btns"},
         $("button",{class:"btn wbig","aria-label":"Disagree",onclick:()=>wyrPick(next,0),text:"← Nah"}),
         $("button",{class:"btn wbig","aria-label":"Maybe",onclick:()=>wyrPick(next,2),text:"Maybe ↓"}),
@@ -1596,13 +1613,16 @@ function viewWYR(){
     totSwipe(card, c=>wyrPick(next,c));
     out.push(card);
   } else out.push($("p",{class:"wp",text:"You've swiped them all. New ones get added over time."}));
+  { const dis=L.filter(q=>{ const m=wyrAns(q,me), o=wyrAns(q,other(me)); return m&&o&&m.c!==o.c&&m.c!==2&&o.c!==2; });
+    if(dis.length) out.push($("div",{class:"form"},$("h3",{style:"font-size:18px",text:`Defend your answer (${dis.length})`}),$("p",{class:"muted",style:"margin:0;font-size:13px",text:`You two don't agree on these. Bring one up next call and make your case 😏`}),
+      ...dis.slice(0,5).map(q=>$("div",{class:"g-line",style:"font-size:15px",text:`• ${q.t}`})))); }
   const done=L.filter(q=>wyrAns(q,me)).reverse();
   if(done.length) out.push($("h3",{style:"font-size:18px;margin-top:8px",text:"Where you both landed"}), ...done.map(q=>{
     const m=wyrAns(q,me), o=wyrAns(q,other(me));
     return $("div",{class:"g-row"},
       $("div",{class:"g-line",style:"font-size:15px",text:q.t}),
       $("div",{class:"tot-ans"},$("span",{text:`You: ${TOT_LABEL[m.c]}`}),$("span",{class:o?"":"muted",text: o ? `${partner}: ${TOT_LABEL[o.c]}` : `${partner}: not yet`})),
-      o ? $("div",{class:"g-tag",text: m.c===o.c ? "Same page 🔥" : (m.c===2||o.c===2) ? "Somewhere in the middle" : `You don't agree. Ask ${them} why 😏`}) : null);
+      o ? $("div",{class:"g-tag",text: m.c===o.c ? "Same page 🔥" : (m.c===2||o.c===2) ? "Somewhere in the middle" : `You don't agree. Defend your answer next call 😏`}) : null);
   }));
   return out;
 }
@@ -1626,6 +1646,19 @@ function matchList(){ const m=gMode("match","both"); return MATCH.filter(x=>G_OK
 const mAns = (x,k) => gGet(`mm|${x.id}|${k}`);
 function matches(){ return matchList().filter(x=>(mAns(x,"a")||{}).v===1 && (mAns(x,"b")||{}).v===1); }
 function mVote(x,v){ gSet(`mm|${x.id}|${me}`, {v, at:Date.now()}); const done=MATCH.filter(y=>mAns(y,me)).length; if(done>0 && done%5===0) payOnce(`mm5|${done}`,1,"for answering"); if(v===1 && (mAns(x,other(me))||{}).v===1){ toast("It's a match 🔥"); try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(e){} } render(); }
+function planIt(x){
+  openChooserLite(`Plan it: ${x.t}`, [
+    ["🎁 Add it to the reward bank (15 ♥)", ()=>{ rSet(`r|${rId()}`,{text:x.t.slice(0,90),price:15,by:me,at:Date.now()}); gSet(`plan|${x.id}`,{how:"reward",by:me,at:Date.now()}); toast("Added to the reward bank 🎁"); }],
+    [`😈 Dare ${nm(other(me))} to plan it`, ()=>{ gSet(`td|${gId()}`,{by:me,to:other(me),type:"dare",custom:`Plan this for us: ${x.t}`,at:Date.now()}); gSet(`plan|${x.id}`,{how:"dare",by:me,at:Date.now()}); toast(`Dared ${nm(other(me))} to plan it 😈`); }]
+  ]);
+}
+function openChooserLite(title, opts){
+  const bg=$("div",{class:"lite-bg",onclick:e=>{ if(e.target===bg) bg.remove(); }},
+    $("div",{class:"lite-sheet"},$("h3",{style:"font-size:18px",text:title}),
+      ...opts.map(([label,fn])=>$("button",{class:"btn",style:"text-align:left",onclick:()=>{ bg.remove(); fn(); render(); },text:label})),
+      $("button",{class:"btn ghost",onclick:()=>bg.remove(),text:"Cancel"})));
+  document.body.append(bg);
+}
 function viewMatch(){
   matches().forEach(x=>{ payOnce(`mmatch|${x.id}`,2,"it's a match"); if(gGet(`did|${x.id}`)) payOnce(`did|${x.id}`,2,"you did it"); });
   const L=matchList(), partner=nm(other(me)), next=L.find(x=>!mAns(x,me)), M=matches(), left=L.filter(x=>!mAns(x,me)).length;
@@ -1643,7 +1676,9 @@ function viewMatch(){
   const todo=M.filter(x=>!gGet(`did|${x.id}`)), did=M.filter(x=>gGet(`did|${x.id}`));
   out.push($("h3",{style:"font-size:18px;margin-top:8px",text: M.length ? `Our List (${todo.length} to do${did.length?`, ${did.length} done`:""})` : "Our List"}));
   out.push(M.length ? $("div",{class:"stack",style:"gap:8px"},
-      ...todo.map(x=>$("div",{class:"ourlist-row"},$("span",{class:"ol-t",text:x.t}),$("button",{class:"btn small primary",onclick:()=>{ gSet(`did|${x.id}`,{by:me,at:Date.now()}); payOnce(`did|${x.id}`,2,"you did it"); showMoment("\ud83d\udd25","Checked off Our List",x.t,`+2 \u2665 each`,2400); render(); },text:"We did it"}))),
+      ...todo.map(x=>$("div",{class:"ourlist-row"},$("span",{class:"ol-t",text:x.t}),
+        gGet(`plan|${x.id}`) ? $("span",{class:"muted",style:"font-size:13px;flex:none",text:"planned ✔"}) : $("button",{class:"btn small ghost",onclick:()=>planIt(x),text:"Plan it"}),
+        $("button",{class:"btn small primary",onclick:()=>{ gSet(`did|${x.id}`,{by:me,at:Date.now()}); payOnce(`did|${x.id}`,2,"you did it"); showMoment("\ud83d\udd25","Checked off Our List",x.t,`+2 \u2665 each`,2400); render(); },text:"We did it"}))),
       ...did.map(x=>{ const d=gGet(`did|${x.id}`); return $("div",{class:"ourlist-row done"},$("span",{class:"ol-t",text:`\u2714\ufe0f ${x.t}`}),$("span",{class:"muted",style:"font-size:13px;flex:none",text:new Date(d.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})}),$("button",{class:"btn small ghost","aria-label":"Undo",onclick:()=>{ gSet(`did|${x.id}`,null); render(); },text:"Undo"})); }))
     : $("p",{class:"muted",style:"margin:0;font-size:13px",text:"Your matches land here. Check them off together, one by one."}));
   const mine=L.filter(x=>mAns(x,me));
@@ -1673,11 +1708,12 @@ function viewTTL(){
       ...t.items.map((s,i)=>$("button",{class:"wyr-opt",style:"text-align:left",onclick:()=>{ gSet(`ttlg|${t.id}`,{g:i,at:Date.now()}); if(i===t.lie){ award(me,2,"you caught it"); } else toast(`Nope. ${partner} got you 😂`); render(); },text:s}))));
   });
   const ins=[0,1,2].map(i=>$("input",{id:"ttl"+i,maxlength:"140",placeholder:i===0?"Something true, or not…":"Another one"}));
+  setTimeout(()=>{ const el=document.getElementById("ttl0"); if(el && el.placeholder.startsWith("Something true")) ttlIdeas(); },0);
   let lie=null;
   const pick=$("div",{class:"seg tight"},...[0,1,2].map(i=>$("button",{type:"button","aria-pressed":"false",onclick:e=>{ lie=i; pick.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i))); },text:`#${i+1}`})));
   out.push($("form",{class:"form",onsubmit:e=>{ e.preventDefault(); const items=ins.map(x=>x.value.trim()); if(items.some(s=>!s)){ toast("Fill in all three."); return; } if(lie===null){ toast("Pick which one is cap."); return; }
       gSet(`ttl|${gId()}`, {by:me, items, lie, at:Date.now()}); lastSent={game:"ttl",at:Date.now(),msg:"I left you a Cap or Facts. Find the cap"}; render(); }},
-    $("h3",{style:"font-size:18px",text:"Make one"}), gMode("ttl","anything")!=="anything" ? $("p",{class:"muted",style:"margin:0;font-size:13px",text:`Theme: ${({me:"about you",us:"about the two of you",spicy:"spicy"})[gMode("ttl","anything")]}`}) : null, ...ins.map((x,i)=>$("div",{class:"field"},$("label",{for:"ttl"+i,text:`#${i+1}`}),x)),
+    $("div",{class:"row",style:"justify-content:space-between;align-items:center"},$("h3",{style:"font-size:18px",text:"Make one"}),$("button",{class:"btn small ghost",type:"button",onclick:ttlIdeas,text:"💡 Give me ideas"})), gMode("ttl","anything")!=="anything" ? $("p",{class:"muted",style:"margin:0;font-size:13px",text:`Theme: ${({me:"about you",us:"about the two of you",spicy:"spicy"})[gMode("ttl","anything")]}`}) : null, ...ins.map((x,i)=>$("div",{class:"field"},$("label",{for:"ttl"+i,text:`#${i+1}`}),x)),
     $("div",{class:"field"},$("label",{text:"Which one's cap?"}),pick),
     $("button",{class:"btn primary",type:"submit",style:"align-self:flex-start",text:`Send to ${partner}`})));
   const past=all.filter(t=>t.by===me||ttlGuess(t.id)).slice(0,12);
@@ -1762,22 +1798,16 @@ function tdReact(x, r, text){ gSet(`tdr|${x.id}`, Object.assign({}, gGet(`tdr|${
 function viewTD(){
   tdAll().forEach(x=>{ if(x.by===me && tdAns(x.id)) payOnce(`tdans|${x.id}`,1,"they did it"); if(x.to===me && gGet(`tdr|${x.id}`)) payOnce(`tdreact|${x.id}`,1,"they reacted"); });
   const partner=nm(other(me)), all=tdAll(), forMe=all.filter(x=>x.to===me&&!tdAns(x.id)), out=[];
-  out.push($("p",{class:"muted",style:"margin:0;font-size:13px",text:`Send ${partner} a truth or a dare. ${heShe(other(me))==="he"?"He":"She"} answers when ${heShe(other(me))} can.`}));
-  forMe.forEach(x=>{ const q=(x.type==="truth"?TRUTHS:DARES).find(y=>y.id===x.qid); if(!q) return;
+
+  forMe.forEach(x=>{ const q=x.custom ? {t:x.custom} : (x.type==="truth"?TRUTHS:DARES).find(y=>y.id===x.qid); if(!q) return;
     const box=$("textarea",{maxlength:"600",placeholder: x.type==="truth" ? "Be honest…" : "How'd it go? (optional)"});
     out.push($("form",{class:"form td-in",onsubmit:e=>{ e.preventDefault(); const t=box.value.trim(); if(x.type==="truth"&&!t){ toast("Answer it first 😏"); return; } gSet(`tda|${x.id}`,{text:t.slice(0,600),at:Date.now()}); award(me,2,x.type==="truth"?"for the truth":"for the dare"); render(); }},
       $("div",{class:"eyebrow",text:`${partner} sent you a ${x.type}`}), $("p",{class:"wq",style:"font-size:20px;margin:0",text:fill(q.t,me)}), box,
       $("button",{class:"btn primary",type:"submit",style:"align-self:flex-start",text: x.type==="truth" ? "Answer" : "Done ✔️"})));
   });
-  if(!tdDraft) out.push($("div",{class:"form"},$("h3",{style:"font-size:18px",text:`Send ${partner} one`}),
-    $("div",{class:"row",style:"gap:10px"},
-      $("button",{class:"btn wbig",style:"flex:1",onclick:()=>{ tdDraft={type:"truth",opts:tdOptions("truth")}; render(); },text:"Truth"}),
-      $("button",{class:"btn primary wbig",style:"flex:1",onclick:()=>{ tdDraft={type:"dare",opts:tdOptions("dare")}; render(); },text:"Dare"}))));
-  else out.push($("div",{class:"form"},$("h3",{style:"font-size:18px",text:`Pick a ${tdDraft.type} for ${partner}`}),
-    ...tdDraft.opts.map(q=>$("button",{class:"wyr-opt",style:"text-align:left",onclick:()=>{ gSet(`td|${gId()}`,{by:me,to:other(me),type:tdDraft.type,qid:q.id,at:Date.now()}); const ty=tdDraft.type; tdDraft=null; lastSent={game:"td",at:Date.now(),msg:`I sent you a ${ty}. No backing out`}; render(); },text:fill(q.t,other(me))})),
-    $("div",{class:"row",style:"gap:8px"},$("button",{class:"btn small",onclick:()=>{ tdDraft.opts=tdOptions(tdDraft.type); render(); },text:"Show me others"}),$("button",{class:"btn small ghost",onclick:()=>{ tdDraft=null; render(); },text:"Cancel"}))));
   const past=all.filter(x=>x.by===me||tdAns(x.id)).slice(0,15);
-  if(past.length) out.push($("h3",{style:"font-size:18px;margin-top:8px",text:"Sent and answered"}), ...past.map(x=>{ const q=(x.type==="truth"?TRUTHS:DARES).find(y=>y.id===x.qid)||{t:""}, a=tdAns(x.id), fromMe=x.by===me;
+  if(past.length) out.push($("h3",{style:"font-size:18px;margin-top:8px",text:"Ones you sent each other"}), ...past.map(x=>{ const q=(x.type==="truth"?TRUTHS:DARES).find(y=>y.id===x.qid)||{t:""}, a=tdAns(x.id), fromMe=x.by===me;
+    if(x.custom) q.t=x.custom;
     return $("div",{class:"g-row"},$("div",{class:"g-q",text: fromMe ? `You sent ${partner} a ${x.type}` : `${partner} sent you a ${x.type}`}),
       $("div",{class:"g-line",text:fill(q.t,x.to)}),
       a ? $("div",{class:"g-text",text: a.text ? `${fromMe?partner:"You"}: ${a.text}` : `${fromMe?partner:"You"} did it ✔️`}) : $("div",{class:"g-tag",text:`Waiting on ${partner}`}),
@@ -1795,6 +1825,194 @@ function tdReactRow(x, fromMe, partner){
     r && r.text ? $("div",{class:"g-react"},$("span",{class:"g-react-em",text:"\ud83d\udcac"}),$("span",{text:`You: ${r.text}`})) : null,
     tdReplyOpen===x.id ? $("form",{class:"row",style:"gap:6px;flex-wrap:nowrap",onsubmit:e=>{ e.preventDefault(); const t=box.value.trim(); if(t) tdReact(x,null,t); }},$("div",{style:"flex:1;min-width:0"},box),$("button",{class:"btn small primary",type:"submit",text:"Send"})) : null);
 }
+/* ---------- turn games: you do it, they confirm, then it's their turn ----------
+   Run It   rt|<id>  = {by, type, qid, at, swaps}   the truth or dare the player picked and got dealt
+            rta|<id> = {text, how, at}              the player's answer ("typed" | "phone") or dare done
+            rtc|<id> = {ok, by, at}                 the other person confirms (ok) or says it didn't count
+            rtf|<id> = {at}                         the player took the L instead of redoing it
+   Dice     dz|<id>  = {by, roll, at}               rolled FOR the other person
+            dza|<id> = {text, how, at}              they show how they'd do it ("typed" | "phone" | "did")
+            dzr|<id> = {r, at}                      the roller rates it: "fire" or "again"            */
+const himHerOf = k => heShe(k)==="he" ? "him" : "her";
+const HeShe = k => heShe(k)==="he" ? "He" : "She";
+function listOf(prefix){ return Object.entries(S.games||{}).filter(([k,v])=>k.startsWith(prefix)&&v).map(([k,v])=>Object.assign({},v,{id:k.slice(prefix.length)})).sort((a,b)=>b.at-a.at); }
+
+/* ---- Run It ---- */
+const rtAll = () => listOf("rt|");
+const rtA = id => gGet(`rta|${id}`), rtC = id => gGet(`rtc|${id}`), rtF = id => gGet(`rtf|${id}`);
+const rtQ = x => (x.type==="truth"?TRUTHS:DARES).find(q=>q.id===x.qid) || {t:""};
+const rtDone = x => !!((rtC(x.id)||{}).ok || rtF(x.id));
+function rtState(){ const last=rtAll()[0]; if(!last || rtDone(last)) return {cur:null, turn: last ? other(last.by) : null}; return {cur:last, turn:last.by}; }
+function rtDeal(type, notId){
+  const m=gMode("td","both"), recent=new Set(rtAll().slice(0,40).map(x=>x.qid));
+  const L=(type==="truth"?TRUTHS:DARES).filter(x=>G_OK(x.tags) && (m==="both" || (m==="sweet")===TD_SWEET.has(x.id)) && x.id!==notId);
+  const fresh=L.filter(x=>!recent.has(x.id)), pool=fresh.length?fresh:L;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function rtStart(type){ const q=rtDeal(type); if(!q){ toast("Nothing left in that pile. Try the other one."); return; } gSet(`rt|${gId()}`,{by:me,type,qid:q.id,at:Date.now(),swaps:0}); render(); }
+function rtSwap(x){ if((x.swaps||0)>=1){ toast("One swap per turn."); return; } const q=rtDeal(x.type,x.qid); const v=Object.assign({},x,{qid:q.id,swaps:(x.swaps||0)+1}); delete v.id; S.games=Object.assign({},S.games,{[`rt|${x.id}`]:v}); save("games",[`rt|${x.id}`]); render(); }
+function rtAnswer(x, text, how){ gSet(`rtc|${x.id}`,null); gSet(`rta|${x.id}`,{text:(text||"").slice(0,600),how,at:Date.now()}); render(); }
+function rtConfirm(x, ok){ gSet(`rtc|${x.id}`,{ok,by:me,at:Date.now()}); if(ok) showMoment("✔️","Confirmed",`${nm(x.by)} ran it`,`+2 ♥ for ${himHerOf(x.by)}. Your turn to pick.`,2600); render(); }
+function rtRedo(x){ gSet(`rtc|${x.id}`,null); gSet(`rta|${x.id}`,null); render(); }
+function rtForfeit(x){ const h=heartsOf(me); if(h>0){ S.hearts=Object.assign({},S.hearts||{},{[me]:h-1}); save("hearts",[me]); } gSet(`rtf|${x.id}`,{at:Date.now()}); toast("Took the L. −1 ♥"); render(); }
+
+function viewRunIt(){
+  const P=nm(other(me)), o=other(me), {cur, turn}=rtState(), out=[];
+  out.push($("p",{class:"muted",style:"margin:0;font-size:13px",text:`Pick truth or dare. You do it, ${P} confirms it, then it's ${hisHer(o)} turn.`}));
+  const card=(x, forMe)=>{ const q=rtQ(x);
+    return [$("div",{class:"eyebrow",text: forMe ? `Your ${x.type}` : `${P}'s ${x.type}`}), $("p",{class:"wq",style:"font-size:22px;margin:0",text:fill(q.t,x.by)})]; };
+  const ansLine=(x)=>{ const a=rtA(x.id); if(!a) return null;
+    return $("div",{class:"g-text",text: a.how==="phone" ? `${x.by===me?"You":P}: told ${x.by===me?himHerOf(o):"you"} on the phone` : a.text ? `${x.by===me?"You":P}: ${a.text}` : `${x.by===me?"You":P}: did it ✔️`}); };
+  if(!cur){
+    if(turn===o) out.push($("div",{class:"form"},$("h3",{style:"font-size:20px",text:`${P}'s turn to pick`}),
+      $("p",{class:"muted",style:"margin:0;font-size:14px",text:`Once ${heShe(o)} picks truth or dare and runs it, you confirm.`}),
+      $("a",{class:"btn small",style:"align-self:flex-start",href:nudgeLink(`Your turn in Run It. Truth or dare?`),text:`Text ${P} it's ${hisHer(o)} turn`})));
+    else out.push($("div",{class:"form rt-pick"},$("h3",{style:"font-size:22px;text-align:center",text:"Your turn. Truth or dare?"}),
+      $("div",{class:"row",style:"gap:10px"},
+        $("button",{class:"btn wbig",style:"flex:1",onclick:()=>rtStart("truth"),text:"Truth"}),
+        $("button",{class:"btn primary wbig",style:"flex:1",onclick:()=>rtStart("dare"),text:"Dare 😈"}))));
+  } else if(cur.by===me){
+    const a=rtA(cur.id), c=rtC(cur.id);
+    if(!a){
+      const box=$("textarea",{id:"rtIn",maxlength:"600",placeholder: cur.type==="truth" ? "Be honest…" : "How'd it go? (optional)"});
+      out.push($("div",{class:"form rt-card"}, ...card(cur,true),
+        cur.type==="truth" ? box : null,
+        $("div",{class:"row",style:"gap:8px;flex-wrap:wrap"},
+          cur.type==="truth"
+            ? $("button",{class:"btn primary",onclick:()=>{ const t=box.value.trim(); if(!t){ toast("Answer it first 😏"); return; } rtAnswer(cur,t,"typed"); },text:"Send my answer"})
+            : $("button",{class:"btn primary",onclick:()=>rtAnswer(cur,"","typed"),text:"I did it ✔️"}),
+          $("button",{class:"btn",onclick:()=>rtAnswer(cur,"","phone"),text: cur.type==="truth" ? `I told ${himHerOf(o)} on the phone` : `${P} saw me do it`})),
+        (cur.swaps||0)<1 ? $("button",{class:"btn small ghost",style:"align-self:flex-start",onclick:()=>rtSwap(cur),text:"Swap it (1 per turn)"}) : null));
+    } else if(c && c.ok===false){
+      out.push($("div",{class:"form rt-card no"}, ...card(cur,true), ansLine(cur),
+        $("p",{style:"margin:0;font-weight:600",text:`${P} said that didn't count 😂`}),
+        $("div",{class:"row",style:"gap:8px"},$("button",{class:"btn primary",onclick:()=>rtRedo(cur),text:"Redo it"}),$("button",{class:"btn ghost",onclick:()=>rtForfeit(cur),text:"Take the L (−1 ♥)"}))));
+    } else {
+      out.push($("div",{class:"form rt-card"}, ...card(cur,true), ansLine(cur),
+        $("p",{class:"muted",style:"margin:0;font-size:14px",text:`Waiting on ${P} to confirm it.`}),
+        $("a",{class:"btn small",style:"align-self:flex-start",href:nudgeLink(`I ran my ${cur.type}. Confirm it`),text:`Text ${P} to confirm`})));
+    }
+  } else {
+    const a=rtA(cur.id), c=rtC(cur.id);
+    if(!a) out.push($("div",{class:"form rt-card"}, ...card(cur,false), $("p",{class:"muted",style:"margin:0;font-size:14px",text:`${P} is on it. You'll confirm once ${heShe(o)}'s done.`})));
+    else if(c && c.ok===false) out.push($("div",{class:"form rt-card"}, ...card(cur,false), ansLine(cur), $("p",{class:"muted",style:"margin:0;font-size:14px",text:`You said it didn't count. Waiting on ${P} to redo it or take the L.`})));
+    else out.push($("div",{class:"form rt-card confirm"}, ...card(cur,false), ansLine(cur),
+      $("p",{style:"margin:0;font-weight:600",text: cur.type==="truth" ? "Does it count?" : `Did ${heShe(o)} really do it?`}),
+      $("div",{class:"row",style:"gap:8px"},
+        $("button",{class:"btn primary",onclick:()=>rtConfirm(cur,true),text: cur.type==="truth" ? "✔️ Counts" : `✔️ ${HeShe(o)} did it`}),
+        $("button",{class:"btn",onclick:()=>rtConfirm(cur,false),text:"❌ Didn't count"}))));
+  }
+  /* send your own (optional, old style) */
+  const own=$("textarea",{id:"rtOwn",maxlength:"300",placeholder:`Something you want ${P} to do or answer…`});
+  let ownType="dare";
+  const seg=$("div",{class:"seg tight"},...["truth","dare"].map(t=>$("button",{type:"button","aria-pressed":String(t===ownType),onclick:()=>{ ownType=t; seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent.toLowerCase()===t))); },text:t==="truth"?"Truth":"Dare"})));
+  out.push($("details",{class:"g-details"},$("summary",{text:`Send ${P} one of your own`}),
+    $("form",{class:"stack",style:"gap:8px;margin-top:8px",onsubmit:e=>{ e.preventDefault(); const t=own.value.trim(); if(!t){ toast("Write it first."); return; } gSet(`td|${gId()}`,{by:me,to:o,type:ownType,custom:t.slice(0,300),at:Date.now()}); toast(`Sent to ${P} 😈`); render(); }},
+      seg, own, $("button",{class:"btn small primary",type:"submit",style:"align-self:flex-start",text:"Send it"}))));
+  out.splice(1,0,...viewTD());
+  /* history */
+  const past=rtAll().filter(rtDone).slice(0,12);
+  if(past.length) out.push($("h3",{style:"font-size:18px;margin-top:8px",text:"Past rounds"}), ...past.map(x=>{ const ok=(rtC(x.id)||{}).ok;
+    return $("div",{class:"g-row"},$("div",{class:"g-q",text:`${x.by===me?"You":P} · ${x.type}`}),$("div",{class:"g-line",text:fill(rtQ(x).t,x.by)}),ansLine(x),
+      $("div",{class:"g-tag",text: ok ? "Confirmed ✔️" : "Took the L"})); }));
+  return out;
+}
+function rtWaitingOnMe(){
+  const {cur, turn}=rtState(); if(!me) return 0;
+  if(!cur) return turn===me ? 1 : 0;
+  const a=rtA(cur.id), c=rtC(cur.id);
+  if(cur.by===me) return (!a || (c && c.ok===false)) ? 1 : 0;
+  return (a && !c) ? 1 : 0;
+}
+
+/* ---- Dice ---- */
+const dzAll = () => listOf("dz|");
+const dzA = id => gGet(`dza|${id}`), dzR = id => gGet(`dzr|${id}`);
+let dzRoll=null;
+function dzState(){ const last=dzAll()[0]; if(!last) return {cur:null, turn:null}; const r=dzR(last.id); if(r && r.r==="fire") return {cur:null, turn:other(last.by)}; return {cur:last, turn:null}; }
+function dzSend(){ if(!dzRoll) return; gSet(`dz|${gId()}`,{by:me,roll:dzRoll,at:Date.now()}); payOnce(`dzroll|${Date.now()}`,1,"for rolling"); dzRoll=null; render(); }
+function dzAnswer(x,text,how){ gSet(`dzr|${x.id}`,null); gSet(`dza|${x.id}`,{text:(text||"").slice(0,600),how,at:Date.now()}); render(); }
+function dzRate(x,r){ gSet(`dzr|${x.id}`,{r,at:Date.now()}); if(r==="again") gSet(`dza|${x.id}`,null); render(); }
+function viewDice2(){
+  const P=nm(other(me)), o=other(me), {cur, turn}=dzState(), out=[], together=irlOn();
+  out.push($("p",{class:"muted",style:"margin:0;font-size:13px",text: together ? `Roll for ${P}. ${HeShe(o)} does it to you, you rate it, then ${heShe(o)} rolls for you.` : `Roll for ${P}. ${HeShe(o)} tells you exactly how ${heShe(o)}'d do it, you rate it, then ${heShe(o)} rolls for you.`}));
+  const dice=r=>$("div",{class:"dice-row"},...(r||["?","?","?"]).map(t=>$("div",{class:"die"+(r?"":" blank"),text:t})));
+  const ansLine=x=>{ const a=dzA(x.id); if(!a) return null; return $("div",{class:"g-text",text: a.how==="phone" ? `${x.by===me?P:"You"}: told ${x.by===me?"you":himHerOf(o)} on the phone` : a.how==="did" ? `${x.by===me?P:"You"}: did it 😏` : `${x.by===me?P:"You"}: ${a.text}`}); };
+  if(!cur){
+    if(turn===o) out.push($("div",{class:"form"},$("h3",{style:"font-size:20px",text:`${P}'s turn to roll for you`}),$("a",{class:"btn small",style:"align-self:flex-start",href:nudgeLink("Your turn to roll the dice for me 🎲"),text:`Text ${P} it's ${hisHer(o)} turn`})));
+    else out.push($("div",{class:"form"},$("h3",{style:"font-size:20px",text:`Roll for ${P}`}), dice(dzRoll),
+      $("div",{class:"row",style:"gap:8px"},
+        $("button",{class:"btn"+(dzRoll?"":" primary"),onclick:()=>{ rollDice(); dzRoll=diceRoll; render(); },text:dzRoll?"Roll again":"Roll"}),
+        dzRoll ? $("button",{class:"btn primary",onclick:dzSend,text:`Send it to ${P}`}) : null)));
+  } else if(cur.by===me){
+    const a=dzA(cur.id), r=dzR(cur.id);
+    out.push($("div",{class:"form"},$("div",{class:"eyebrow",text:`You rolled for ${P}`}),dice(cur.roll),
+      !a ? $("p",{class:"muted",style:"margin:0;font-size:14px",text: r&&r.r==="again" ? `You asked for it again, better. Waiting on ${P}.` : `Waiting on ${P} to show you how.`}) : ansLine(cur),
+      a ? $("p",{style:"margin:0;font-weight:600",text:"How'd it do?"}) : null,
+      a ? $("div",{class:"row",style:"gap:8px"},$("button",{class:"btn primary",onclick:()=>dzRate(cur,"fire"),text:"🔥 Perfect"}),$("button",{class:"btn",onclick:()=>dzRate(cur,"again"),text:"😏 Again, but better"})) : null));
+  } else {
+    const a=dzA(cur.id), r=dzR(cur.id);
+    if(a) out.push($("div",{class:"form"},$("div",{class:"eyebrow",text:`${P} rolled for you`}),dice(cur.roll),ansLine(cur),$("p",{class:"muted",style:"margin:0;font-size:14px",text:`Waiting on ${P} to rate it.`})));
+    else { const box=$("textarea",{id:"dzIn",maxlength:"600",placeholder:`Tell ${P} exactly how you'd do it…`});
+      out.push($("div",{class:"form rt-card"},$("div",{class:"eyebrow",text: r&&r.r==="again" ? `${P} wants it again, but better 😏` : `${P} rolled for you`}),dice(cur.roll),
+        together ? null : box,
+        $("div",{class:"row",style:"gap:8px;flex-wrap:wrap"},
+          together ? $("button",{class:"btn primary",onclick:()=>dzAnswer(cur,"","did"),text:"I did it 😏"})
+            : $("button",{class:"btn primary",onclick:()=>{ const t=box.value.trim(); if(!t){ toast(`Tell ${P} how first.`); return; } dzAnswer(cur,t,"typed"); },text:"Send it"}),
+          together ? null : $("button",{class:"btn",onclick:()=>dzAnswer(cur,"","phone"),text:`I told ${himHerOf(o)} on the phone`})))); }
+  }
+  const past=dzAll().filter(x=>(dzR(x.id)||{}).r==="fire").slice(0,12);
+  const old=diceAll().slice(0,6);
+  if(past.length || old.length) out.push($("h3",{style:"font-size:18px;margin-top:8px",text:"Past rolls"}),
+    ...past.map(x=>$("div",{class:"g-row"},$("div",{class:"g-q",text:`${x.by===me?"You":P} rolled for ${x.by===me?P:"you"}: ${x.roll.join(" · ")}`}),ansLine(x),$("div",{class:"g-tag",text:"🔥"}))),
+    ...old.map(d=>$("div",{class:"g-row"},$("div",{class:"g-q",text:`${d.by===me?"You":P} rolled: ${d.roll.join(" · ")}`}),$("div",{class:"g-text",text:d.text}))));
+  return out;
+}
+function dzWaitingOnMe(){
+  const {cur, turn}=dzState(); if(!me) return 0;
+  if(!cur) return turn===me ? 1 : 0;
+  const a=dzA(cur.id);
+  return cur.by===me ? (a && !dzR(cur.id) ? 1 : 0) : (!a ? 1 : 0);
+}
+
+/* hearts land on the right phone when the other person confirms or rates */
+function settleTurnGames(){
+  if(!me) return;
+  rtAll().forEach(x=>{ if(x.by===me && (rtC(x.id)||{}).ok) payOnce(`rtok|${x.id}`,2,"confirmed"); });
+  dzAll().forEach(x=>{ if(x.by!==me && (dzR(x.id)||{}).r==="fire") payOnce(`dzok|${x.id}`,2,"🔥"); });
+  const pc=S.live.conf; if(pc && pc.ok && pc.by===me) payOnce(`ptc|${pc.night}|${pc.n}`,1,"confirmed");
+}
+
+/* ---- Pillow Talk: the listener confirms a done dare ---- */
+function ptConfirmRow(){
+  const c=S.live.card, by=S.live.by, n=S.live.n;
+  if(!(nightN()>0 && c && c.done && c.kind!=="ask" && c.deck!=="care")) return null;
+  const conf=S.live.conf, mineConf = conf && conf.n===n && conf.night===S.live.night;
+  if(by===me) return mineConf && conf.ok ? $("p",{class:"muted",style:"margin:0;text-align:center;font-size:13px",text:`${nm(other(me))} confirmed ✔️`}) : null;
+  if(mineConf) return null;
+  const set=ok=>{ S.live=Object.assign({},S.live,{conf:{n, night:S.live.night, by, ok}}); save("live"); if(!ok) toast(`${nm(by)} owes you a redo 😏`); render(); };
+  return $("div",{class:"pt-confirm"},$("span",{text:`Did ${nm(by)} do it?`}),
+    $("button",{class:"btn small primary",onclick:()=>set(true),text:`✔️ ${HeShe(by)} did`}),
+    $("button",{class:"btn small",onclick:()=>set(false),text:"😂 Nah"}));
+}
+
+/* ---- Cap or Facts: ideas to get you started ---- */
+const TTL_IDEAS = {
+  anything:["Something from when you were a kid","A job you had","Something you did this week","A food you love or hate","Somewhere you've been","Something about your family","A habit nobody knows about","Something you're scared of"],
+  me:["Something about your childhood","A talent you have","Something you've never told me","Your worst habit","Something you did that you're proud of","Something about your first car or first apartment"],
+  us:["Something about the day we reconnected","What you thought the first time you saw me again","Something you've done to surprise me","Something you've never told me about us","A plan you have for us"],
+  spicy:["Something you want to try with me","Something you've done in bed","A place you've done it","A fantasy you've had","Something you did while thinking about me"]
+};
+function ttlIdeas(){ const L=(TTL_IDEAS[gMode("ttl","anything")]||TTL_IDEAS.anything).slice(); for(let i=L.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [L[i],L[j]]=[L[j],L[i]]; } [0,1,2].forEach(i=>{ const el=document.getElementById("ttl"+i); if(el) el.placeholder=L[i%L.length]+"…"; }); }
+
+/* ---- This or That: guess what they said before you see it ---- */
+let totGuess=null;
+function wyrGuess(g){
+  const q=totGuess.q, m=totGuess.m, o=wyrAns(q,other(me)); totGuess=null;
+  const right = o && g===o.c; if(right) award(me,1,"you called it");
+  totReveal={q, m, o:o?o.c:g, at:Date.now(), guess:g, right}; render();
+}
+
 /* ---- hub, inbox and alerts ---- */
 function gWaiting(){
   if(!me) return {wyr:0,match:0,ttl:0,dice:0,td:0,total:0};
@@ -1803,16 +2021,16 @@ function gWaiting(){
     wyr: wyrList().filter(q=>wyrAns(q,o)&&!wyrAns(q,me)).length,
     match: 0,
     ttl: ttlAll().filter(t=>t.by===o&&!ttlGuess(t.id)).length,
-    dice: diceAll().filter(d=>d.by===o&&!gGet(`dicer|${d.id}`)).length,
-    td: tdAll().filter(x=>x.to===me&&!tdAns(x.id)).length };
+    dice: dzWaitingOnMe(),
+    td: tdAll().filter(x=>x.to===me&&!tdAns(x.id)).length + rtWaitingOnMe() };
   w.ttl += ttlAll().filter(t=>t.by===me && gGet(`askstory|${t.id}`) && !gGet(`story|${t.id}`)).length;
   w.total=w.wyr+w.ttl+w.dice+w.td; return w;
 }
 const GAMES = [
   {id:"match",name:"Same Page",emoji:"💞",sub:"Swipe yes or no. Only the yeses you share show up",view:viewMatch},
   {id:"wyr",name:"This or That",emoji:"🤔",sub:"Agree, disagree or maybe. Then see theirs",view:viewWYR},
-  {id:"td",name:"Run It",emoji:"😈",sub:"Send a truth or a dare. No backing out",view:viewTD},
-  {id:"dice",name:"Dice",emoji:"🎲",sub:"Roll it, then tell them how you'd do it",view:viewDice},
+  {id:"td",name:"Run It",emoji:"😈",sub:"Truth or dare. You do it, they confirm it",view:viewRunIt},
+  {id:"dice",name:"Dice",emoji:"🎲",sub:"Roll for them. They show you how, you rate it",view:viewDice2},
   {id:"ttl",name:"Cap or Facts",emoji:"🤥",sub:"Two facts, one cap. Catch the cap",view:viewTTL}
 ];
 function viewGames(){
@@ -1941,8 +2159,8 @@ function progressOf(id){
   if(id==="cards"){ const n=nightN(), lv=heatFor(Math.max(1,n)), li=HEAT.indexOf(lv); return {text:`${LEVEL_EMOJI[li]} ${lv.name} \u00b7 ${n} card${n===1?"":"s"} in \u00b7 ${cardsStatus().t.replace(/^Your/,"your")}`, pct:Math.round(100*(li+Math.min(1,(n-[0,...paceLens()].slice(0,li+1).reduce((a,b)=>a+b,0))/Math.max(1,(paceLens()[li]||6))))/4)}; }
   if(id==="match"){ const L=matchList(), d=L.filter(x=>mAns(x,me)).length, m=matches().length; return {text:`${d} of ${L.length} answered \u00b7 ${m} match${m===1?"":"es"}`, pct:Math.round(100*d/Math.max(1,L.length))}; }
   if(id==="wyr"){ const L=wyrList(), d=L.filter(q=>wyrAns(q,me)).length, same=L.filter(q=>{ const a=wyrAns(q,me), b=wyrAns(q,o); return a&&b&&a.c===b.c; }).length; return {text:`${d} of ${L.length} swiped \u00b7 same page on ${same}`, pct:Math.round(100*d/Math.max(1,L.length))}; }
-  if(id==="td"){ const A=tdAll(), mine=A.filter(x=>x.to===me&&!tdAns(x.id)).length, sent=A.filter(x=>x.by===me).length, ans=A.filter(x=>x.by===me&&tdAns(x.id)).length; return {text: mine?`${mine} waiting on you`:`${ans} of ${sent} you sent answered`, pct: sent?Math.round(100*ans/sent):0}; }
-  if(id==="dice"){ const A=diceAll(), mine=A.filter(d=>d.by===o&&!gGet(`dicer|${d.id}`)).length; return {text: mine?`${P} rolled for you`:`${A.length} roll${A.length===1?"":"s"} so far`, pct: Math.min(100,A.length*10)}; }
+  if(id==="td"){ const st=rtState(), w=rtWaitingOnMe(), n=rtAll().filter(rtDone).length; return {text: w ? (st.cur ? (st.cur.by===me ? "your move" : `${P} ran it. Confirm it`) : "your turn: truth or dare?") : st.cur ? (st.cur.by===me ? `waiting on ${P} to confirm` : `${P} is on a ${st.cur.type}`) : `${n} round${n===1?"":"s"} played`, pct: Math.min(100,n*10)}; }
+  if(id==="dice"){ const st=dzState(), w=dzWaitingOnMe(), n=dzAll().length; return {text: w ? (st.cur ? (st.cur.by===me ? "rate their move" : `${P} rolled for you`) : "your turn to roll") : (st.cur ? (st.cur.by===me ? `waiting on ${P}` : `your move`) : `${n} roll${n===1?"":"s"} so far`), pct: Math.min(100,n*10)}; }
   if(id==="ttl"){ const A=ttlAll(), mine=A.filter(t=>t.by===o&&!ttlGuess(t.id)).length, caught=A.filter(t=>t.by===o&&ttlGuess(t.id)&&ttlGuess(t.id).g===t.lie).length, guessed=A.filter(t=>t.by===o&&ttlGuess(t.id)).length;
     return {text: mine?`${P} left you one to guess`:`You've caught ${caught} of ${guessed}`, pct: guessed?Math.round(100*caught/guessed):0}; }
   return {text:"",pct:0};
@@ -2386,6 +2604,7 @@ function viewPlay(){
     : open ? (mine ? (c.kind==="ask" ? "Ask "+nm(other(me))+" this one" : "This one's on you") : [$("em",{text:nm(by)}),"'s turn"])
     : myTurn ? "Your turn" : [$("em",{text:nm(nextUp)}),"'s turn"]));
   out.push($("div",{class:"stage"},cardEl()));
+  out.push(ptConfirmRow());
   out.push(...guessUI());
   if(fresh && S.live.card && S.live.card.swCheck && !S.live.card.done) out.push($("div",{class:"checkin",text: S.settings.safeword ? `Turning it up. Both of you say your safeword out loud before ${nm(by)} reads this one: \u201c${S.settings.safeword}.\u201d If either of you says it, everything stops.` : `Turning it up. Before ${nm(by)} reads this one, pick a safeword together and save it in Boundaries. If either of you says it, everything stops.`}));
   if(fresh && S.live.card && S.live.card.checkIn && (mine || S.live.card.done)) out.push($("div",{class:"checkin",text:"Check in first: one of you said Maybe to this. Ask, and either of you can pass."}));
@@ -3418,7 +3637,7 @@ function render(){
   const v = tab==="rewards"?viewRewards():tab==="setup"?viewSetup():tab==="games"?viewGames():tab==="avatars"?viewAvatars():tab==="home"?viewHome():tab==="play"?viewPlay():tab==="memories"?viewMemories():tab==="limits"?viewBoundaries():viewSettings();
   app.append(...v.flat().filter(Boolean)); renderTabs();
   if(tab==="play"){ const acts=[...app.querySelectorAll(":scope > .actions")]; if(acts.length){ const bar=$("div",{class:"playbar"}); acts.forEach(a=>bar.append(a)); app.append(bar); } app.append(gamesLink()); }
-  checkLevelUp(); checkIrl(); checkBoundsReveal(); checkDynReveal(); checkAvatarNews(); checkDailyNews(); checkGameNews(); checkRewardNews(); checkJarMilestone();
+  settleTurnGames(); checkLevelUp(); checkIrl(); checkBoundsReveal(); checkDynReveal(); checkAvatarNews(); checkDailyNews(); checkGameNews(); checkRewardNews(); checkJarMilestone();
 }
 loadLocal(); render(); connect(); goFromHash();
 </script>
