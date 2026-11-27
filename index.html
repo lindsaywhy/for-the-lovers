@@ -1456,8 +1456,8 @@ function viewBoundaries(){
   out.push(dynCard(), careGuide());
   if(answeredN===allI.length) out.push($("button",{class:"btn small ghost",style:"align-self:flex-start",onclick:wizStart,text:"↻ Go through the walkthrough again"}));
   else out.push($("div",{class:"form wpromo"},
-    $("h3",{style:"font-size:20px",text: answeredN===0 ? "Not sure where to start?" : answeredN<allI.length ? "Pick up where you left off" : "Want to go through it again?"}),
-    $("p",{class:"muted",style:"margin:0;font-size:13px",text: answeredN===0 ? "The walkthrough asks one question at a time and explains each one in plain words, so you know exactly what you're saying yes or no to." : `You've answered ${answeredN} of ${allI.length}. The walkthrough takes you to the ones you haven't answered yet.`}),
+    $("h3",{style:"font-size:20px",text: answeredN===0 ? "Start here" : answeredN<allI.length ? "Pick up where you left off" : "Go through it again?"}),
+    $("p",{class:"muted",style:"margin:0;font-size:13px",text: answeredN===0 ? "One question at a time, with a quick line on what each one means." : `You've answered ${answeredN} of ${allI.length}. The walkthrough takes you to the ones you haven't answered yet.`}),
     $("button",{class:"btn primary",style:"align-self:flex-start",onclick:wizStart,text: answeredN===0 ? "Start the walkthrough" : answeredN<allI.length ? "Continue the walkthrough" : "Start the walkthrough"})));
   /* Safeword first. */
   const swIn=$("input",{id:"sw",value:S.settings.safeword||"",placeholder:"Something you'd never say by accident",maxlength:"40"});
@@ -1465,7 +1465,7 @@ function viewBoundaries(){
   out.push($("div",{class:"form"},
     $("h3",{style:"font-size:20px",text:"Safeword"}),
     $("div",{class:"field"},$("label",{for:"sw",text:"If either of you says it, everything stops"}),swIn),
-    S.settings.safeword ? null : $("p",{class:"muted",style:"margin:0;font-size:13px",text:"It comes up before things get spicy each night. The Safeword button on Play also cools the night down to sweet cards."})));
+    S.settings.safeword ? null : $("p",{class:"muted",style:"margin:0;font-size:13px",text:"Either of you says it, everything stops. No questions, no attitude. The Safeword button on Play also cools the night back down."})));
   /* Where you line up. */
   const items=allItems(), A=k=>answer(me,k), T=k=>answer(other(me),k);
   const both=items.filter(([k])=>["yes","love"].includes(A(k)) && ["yes","love"].includes(T(k)));
@@ -1489,7 +1489,7 @@ function viewBoundaries(){
   out.push($("div",{class:"form reveal-card locked"},
     $("div",{class:"eyebrow",text:"🔒 The reveal"}),
     $("h3",{style:"font-size:20px",text:"Private until you both finish"}),
-    $("p",{class:"muted",style:"margin:0;font-size:14px",text:`Nobody sees anything until you've both finished. Then you'll see where you line up, at the same time.`}),
+    $("p",{class:"muted",style:"margin:0;font-size:14px",text:`Nobody sees nothing until you both finish. Then you see where you line up, at the same time.`}),
     bDone(me) ? $("p",{style:"margin:0;font-size:14px;color:var(--d-date)",text:"✔️ You're locked in. You can still change answers below."})
       : $("div",{class:"row",style:"justify-content:space-between;align-items:center;gap:10px"},$("span",{class:"muted",style:"font-size:13px",text:`You've answered ${mine} of ${items.length}.`}), mine>0 ? $("button",{class:"btn small primary",onclick:lockIn,text:"I'm done, lock it in"}) : null)));
   }
@@ -2840,8 +2840,12 @@ const WIZ_GROUP = {
   "Giving and getting":{e:"🔄", t:"Giving and getting", d:"Oral and more. Asked both ways, because loving to give doesn't mean loving to get."},
   "Body":{e:"🗺️", t:"Your body map", d:"Tap where you love attention, and where they should leave alone."}
 };
-const WIZ_ANS = [["yes","🔥 Yes, I'm into it"],["maybe","🤔 Maybe, let's talk first"],["no","🚫 Not for me"]];
+const WIZ_ANS = [["yes","🔥 Yes"],["maybe","🤔 Maybe, talk first"],["no","🚫 Nah"]];
 let wiz = null;
+
+/* ---------- boundaries in the deck's own voice ---------- */
+for(const [k,[q,what,game]] of Object.entries({"talk": ["You like saying exactly what you want, out loud?", "No hinting. Telling each other what you want, where, and how. Plain words.", "Tell {you} exactly how you want to be touched tonight."], "fantasy": ["Want to share fantasies with each other?", "The stuff you've pictured but never said. Saying it doesn't mean you have to do it. Sometimes saying it is the fun part.", "Tell {you} one you've never said out loud."], "praise": ["You like being praised in the moment?", "Hearing you're doing so good. Being told how good you feel. A “good girl” at the right time. Some people melt, some people cringe.", "Tell {you} exactly what you loved about tonight. Be specific."], "names": ["You into getting called nasty names in the moment?", "The kind you'd never say outside the bedroom. Plenty of people love praise and hate this, or the other way around.", ""], "photos": ["You good with sending and getting spicy pics?", "Pics during the game that stay on the other person's phone.", ""], "voice": ["Voice notes okay?", "A whisper, a moan, or you saying what you want, saved so it can be played back later.", ""], "control": ["You like one person running things?", "One of you calls it: what to do, where, how slow. The other follows. You can switch.", "For the next two minutes, {you} does exactly what you say. Nothing else."], "brat": ["You like playing the brat?", "Talking back, teasing, breaking little rules on purpose so {tamer} has to handle you. It's a game you're both in on.", ""], "beg": ["You like begging, or having to ask first?", "Not getting it until the other one says so. Asking nice, or begging.", "Beg {you} for what you want. See if it was good enough."], "denial": ["You into edging, or being made to wait?", "Getting right to the edge, then stopping. Or not finishing until the other one says so. It builds.", "You don't finish until {you} says so."], "rough": ["You like it a little rough?", "Grabbing, pinning, pulling in close hard. The next few break it down, so you can say yes to some and no to others.", ""], "spank": ["How you feel about spanking?", "From playful smacks to the kind that stings. Giving and getting.", ""], "whip": ["Floggers or a crop?", "A flogger lands heavy and soft. A crop stings. Both usually go on the butt, thighs or back.", ""], "hair": ["Hair pulling?", "A handful close to the scalp, pulling your head back or guiding it.", ""], "tied": ["Getting tied up or held down?", "Wrists pinned over your head, or tied with a scarf, a belt or cuffs.", ""], "spit": ["How you feel about spit?", "Some people think it's hot, some it's a hard no. That's why it gets its own question.", ""], "toys": ["Toys together?", "Vibrators, wands, whatever you got. Used while the other one listens or tells you how.", "Grab a toy. {you} tells you exactly how to use it."], "plugs": ["How about plugs?", "Wearing one for a while, during the game or while you do something else.", "Put it in. It stays in until {you} says."], "remote": ["Remote toys?", "The other one controls it from their phone, from anywhere. Made for long distance.", "Hand {you} the controls for the next five minutes."], "self": ["Touching yourself while the other one listens?", "On the phone while they listen, talk you through it, or tell you what to do.", "Tell {you} what your hands are doing right now."], "oral": ["How you feel about oral?", "Mouths on each other. You answer giving and getting separately.", ""], "rim": ["Eating ass?", "Mouth and tongue back there. Plenty of people love one side and not the other, so you answer each.", ""], "anal": ["How you feel about anal?", "Fingers, toys or the real thing.", ""]})){ if(WIZ[k]) Object.assign(WIZ[k],{q,what},game?{game}:{}); }
+{ const L={"talk": ["Saying it out loud", "Exactly what you want, in plain words"], "fantasy": ["Sharing fantasies", "Stuff you've pictured but never said"], "praise": ["Praise", "Being told you're doing so good"], "names": ["Nasty names", "In the moment only"], "photos": ["Spicy pics", "They stay on the other phone"], "voice": ["Voice notes", "Saved so they can be played back"], "control": ["One person running things", "One leads, one follows"], "brat": ["Brat play", "She pushes, he handles it"], "beg": ["Begging and asking first", "Not until the other one says so"], "denial": ["Edging and waiting", "Right to the edge, then stop"], "rough": ["A little rough", "Grabbing, pinning, pulling close"], "spank": ["Spanking", "Giving and getting"], "whip": ["Floggers and crops", ""], "hair": ["Hair pulling", ""], "tied": ["Tied up or held down", ""], "spit": ["Spit", ""], "toys": ["Toys", "Together, on the phone or in person"], "plugs": ["Plugs", ""], "remote": ["Remote toys", "Controlled from the other phone"], "self": ["Touching yourself", "While the other one listens"]}; for(const g of TOPIC_GROUPS) for(const it of (g.items||[])) if(L[it[0]]){ it[1]=L[it[0]][0]; it[2]=L[it[0]][1]; } }
 function wfill(t){ return t.replace(/\{brat\}/g,nm(bratKey())).replace(/\{tamer\}/g,nm(other(bratKey()))).replace(/\{you\}/g,nm(other(me))); }
 function wizSteps(){
   const st=[{t:"intro"}];
@@ -2887,14 +2891,14 @@ function viewWizard(){
     $("button",{class:"btn primary",onclick:()=>wizGo(wiz+1),text:nextLabel||"Next"}));
   const card=[];
   if(s.t==="intro"){
-    card.push($("h2",{class:"wq",text:"Let's set your boundaries"}),
-      $("p",{class:"wp",text:"We'll go one thing at a time. Each one comes with a short explanation, so you always know exactly what you're saying yes or no to."}),
+    card.push($("h2",{class:"wq",text:"What you into?"}),
+      $("p",{class:"wp",text:"One thing at a time, with a quick line on what it means."}),
       $("div",{class:"wkey"},
-        $("div",{},$("b",{text:"Yes"})," means you're into it, and those cards can come up."),
-        $("div",{},$("b",{text:"Maybe"})," means you're curious but want to talk first. Those cards come with a check-in."),
-        $("div",{},$("b",{text:"No"})," means it never comes up. No explaining needed.")),
-      $("p",{class:"wp muted",text:`Your answers stay private. Nobody sees anything until you've both finished, then it's revealed to both of you at the same time. You can change anything later. About five minutes.`}),
-      $("button",{class:"btn primary wbig",onclick:()=>wizGo(1),text:"Let's start"}));
+        $("div",{},$("b",{text:"🔥 Yes:"})," you're into it. Those cards can come up."),
+        $("div",{},$("b",{text:"🤔 Maybe:"})," curious, but talk first. Those cards come with a check-in."),
+        $("div",{},$("b",{text:"🚫 Nah:"})," it never comes up. No explaining.")),
+      $("p",{class:"wp muted",text:`Nobody sees your answers until you both finish. Then you see where you line up, at the same time. Change anything, anytime.`}),
+      $("button",{class:"btn primary wbig",onclick:()=>wizGo(1),text:"Let's get into it"}));
   } else if(s.t==="group"){
     const G=WIZ_GROUP[s.g.title]||{e:"✨",t:s.g.title,d:""}, gi=TOPIC_GROUPS.indexOf(s.g), names=(s.g.items||[]).map(x=>topicLabel(x[0],x[1])[0]).concat((s.g.pairs||[]).map(x=>x[1])), cnt=(s.g.items||[]).length+((s.g.items||[]).some(x=>x[0]==="brat")&&isTamer()?2:0)+(s.g.pairs||[]).length+(s.g.parts?1:0);
     card.push($("div",{class:"chap"},
@@ -2925,14 +2929,14 @@ function viewWizard(){
       row("give","Giving it"),row("get","Getting it"),nav(stepDone(s)?"Next":"Skip for now"));
   } else if(s.t==="body"){
     card.push($("div",{class:"eyebrow",text:"🗺️ Body"}),$("h2",{class:"wq",text:"Where do you love attention?"}),
-      $("p",{class:"wp",text:"Go spot by spot. Love it means pay attention there. Maybe means it depends on the mood. No means leave it alone."}),
+      $("p",{class:"wp",text:"Spot by spot. Love it: pay attention there. Maybe: depends on the mood. No: leave it alone."}),
       ...s.g.parts.map(p=>answerRow("body:"+p,p,"",[["love","Love it"],["maybe","Maybe"],["no","No"]])),
       nav());
   } else if(s.t==="custom"){
     const custom=((S.boundaries||{}).custom||[]);
     const addIn=$("input",{id:"wizNew",placeholder:"For example: hickeys, role play as strangers",maxlength:"60"});
     card.push($("div",{class:"eyebrow",text:"Almost done"}),$("h2",{class:"wq",text:"Anything we missed?"}),
-      $("p",{class:"wp",text:"Add anything specific to you two. You'll both get to answer it."}),
+      $("p",{class:"wp",text:"Anything else that's just y'all? Add it. You'll both answer it."}),
       ...custom.map(c=>answerRow("c:"+c.id,c.name,"")),
       $("form",{class:"row",onsubmit:e=>{e.preventDefault(); const t=addIn.value.trim(); if(!t) return; const b=JSON.parse(JSON.stringify(S.boundaries||{a:{},b:{}})); b.custom=(b.custom||[]).concat({id:Date.now().toString(36),name:t.slice(0,60)}); S.boundaries=b; save("boundaries"); render();}},
         $("div",{style:"flex:1;min-width:0"},addIn),$("button",{class:"btn primary",type:"submit",text:"Add"})),
@@ -3598,33 +3602,33 @@ function viewOnboard(){
   if(ob===0){
     const logo=$("div",{class:"logo",style:"width:120px;height:120px;align-self:center"}); logo.innerHTML=LOGO_SVG;
     c.push(logo,$("h2",{class:"wq",style:"text-align:center",text:"For the Lovers"}),
-      $("p",{class:"wp",style:"text-align:center",text:`Game night for ${nm("a")} and ${nm("b")}, no matter the miles.`}),
-      next("Let's go"));
+      $("p",{class:"wp",style:"text-align:center",text:`Game night for ${nm("a")} and ${nm("b")}. However many miles.`}),
+      next("Let's get it"));
   } else if(ob===1){
-    c.push($("h2",{class:"wq",text:"Who's holding this phone?"}),
+    c.push($("h2",{class:"wq",text:"Whose phone is this?"}),
       $("div",{class:"wans"},["a","b"].map(k=>$("button",{class:"wbtn wb-yes","aria-pressed":String(me===k),onclick:()=>{me=k;lsSet("ah_me",k);obGo(2);},text:`I'm ${nm(k)}`}))));
   } else if(ob===2){
     c.push($("h2",{class:"wq",text:"How it works"}),
       $("div",{class:"wkey"},
-        $("div",{},$("b",{text:"🃏 Pillow Talk: "}),`take turns drawing cards and reading them to ${partner}. It heats up as the night goes.`),
-        $("div",{},$("b",{text:"🎲 The games: "}),"Run It, Dice, This or That and more. Play on your own time. One of you does it, the other confirms."),
-        $("div",{},$("b",{text:"♥ Hearts: "}),"everything you play earns hearts. Spend them on real-life rewards.")),
+        $("div",{},$("b",{text:"🃏 Pillow Talk: "}),`take turns pulling cards and reading them to ${partner}. Starts sweet. Doesn't stay that way.`),
+        $("div",{},$("b",{text:"🎲 The games: "}),"Run It, Dice and the rest. Play whenever. You do it, they confirm it."),
+        $("div",{},$("b",{text:"♥ Hearts: "}),"everything earns hearts. Cash them in for the real thing.")),
       next(),back());
   } else if(ob===3){
     const swIn=$("input",{id:"obSw",value:S.settings.safeword||"",placeholder:"Something you'd never say by accident",maxlength:"40"});
     c.push($("h2",{class:"wq",text:"Pick a safeword"}),
-      $("p",{class:"wp",text:"If either of you says it, everything stops. No questions."}),
-      $("div",{class:"field"},$("label",{for:"obSw",text:"You two share one"}),swIn),
+      $("p",{class:"wp",text:"Either of you says it, everything stops. No questions, no attitude."}),
+      $("div",{class:"field"},$("label",{for:"obSw",text:"Y'all share one"}),swIn),
       next("Next",()=>{ const v=swIn.value.trim(); if(v!==(S.settings.safeword||"")){ S.settings=Object.assign({},S.settings,{safeword:v.slice(0,40)}); save("settings"); } obGo(4); }),back());
   } else if(ob===4){
-    c.push($("h2",{class:"wq",text:"Your boundaries"}),
-      $("p",{class:"wp",text:`Say what you're into, what's a maybe, and what's a no. Anything that's a no for either of you never comes up. Your answers stay private until you've both finished.`}),
-      next("Start the walkthrough",()=>{ lsSet("ftl_onboarded",true); ob=0; tab="limits"; wizStart(); }),
-      $("button",{class:"btn ghost",style:"align-self:center",onclick:()=>obGo(5),text:"Do it later"}),back());
+    c.push($("h2",{class:"wq",text:"What you into?"}),
+      $("p",{class:"wp",text:`Yes, maybe or nah on each thing. If it's a nah for either of you, it never comes up. Nobody sees your answers until you both finish.`}),
+      next("Let's do it",()=>{ lsSet("ftl_onboarded",true); ob=0; tab="limits"; wizStart(); }),
+      $("button",{class:"btn ghost",style:"align-self:center",onclick:()=>obGo(5),text:"Later"}),back());
   } else {
     c.push($("div",{class:"lu-emoji",style:"text-align:center",text:"💕"}),$("h2",{class:"wq",style:"text-align:center",text:"You're all set"}),
       pushHereOn() ? null : $("button",{class:"btn",style:"align-self:center",onclick:()=>pushEnable(),text:"🔔 Turn on alerts"}),
-      $("p",{class:"wp muted",style:"text-align:center;font-size:14px",text:"Tip: add the game to your Home Screen so it opens like an app."}),
+      $("p",{class:"wp muted",style:"text-align:center;font-size:14px",text:"Tip: add it to your Home Screen so it opens like an app."}),
       next("Start game night",()=>{ obDone("play"); }),
       $("button",{class:"btn ghost",style:"align-self:center",onclick:()=>obDone("home"),text:"Go to Home"}));
   }
