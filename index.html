@@ -405,7 +405,7 @@ textarea{resize:vertical;min-height:70px}
 /* tabs */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#0d1d16f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);
   padding-bottom:max(10px,env(safe-area-inset-bottom,0px));padding-top:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5}
-nav.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+nav.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 nav.tabs button{background:transparent;border:0;border-radius:12px;padding:8px 2px;font-size:13px;min-width:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
 nav.tabs button svg{width:20px;height:20px}
 nav.tabs .lbl-short{display:none}
@@ -463,7 +463,37 @@ button.chip{min-height:40px;padding:8px 14px;font-size:14px}
 .card{max-height:max(360px,calc(100svh - 400px))}
 @media (max-height:700px){.rt-card,.rt-pick,.tot-card,.match-card,.dz-card{min-height:56svh}}
 </style>
-<style>[hidden]{display:none!important}html{padding-top:env(safe-area-inset-top,0px)}body{margin:0}</style>
+<style>[hidden]{display:none!important}html{padding-top:env(safe-area-inset-top,0px)}body{margin:0}
+/* Messages */
+nav.tabs button{position:relative}
+.tab-dot{position:absolute;top:3px;right:calc(50% - 20px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--rose);color:var(--deep);font-size:11px;font-weight:700;line-height:17px;text-align:center}
+body.chatting #app{padding-bottom:0}
+body.chat-typing nav.tabs{display:none}
+body.chatting{overflow:hidden}
+.chat-head{padding:4px 2px 8px}
+.chat-head h2{margin:0;font-size:24px}
+.chat-head p{margin:2px 0 0;font-size:13px}
+.chat-list{height:calc(100svh - 300px);min-height:260px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;padding:6px 2px 10px;-webkit-overflow-scrolling:touch}
+.chat-day{align-self:center;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-spacing:.02em}
+.chat-msg{display:flex;flex-direction:column;max-width:80%}
+.chat-msg.me{align-self:flex-end;align-items:flex-end}
+.chat-msg.them{align-self:flex-start;align-items:flex-start}
+.chat-msg.tail{margin-bottom:6px}
+.chat-bub{padding:10px 14px;border-radius:20px;font-size:17px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg.me .chat-bub{background:var(--rose);color:var(--deep)}
+.chat-msg.them .chat-bub{background:var(--surface);color:var(--ink,#fff);border:1px solid var(--line)}
+.chat-msg.me.tail .chat-bub{border-bottom-right-radius:6px}
+.chat-msg.them.tail .chat-bub{border-bottom-left-radius:6px}
+.chat-time{font-size:11.5px;color:var(--muted);margin:3px 6px 0}
+.chat-seen{align-self:flex-end;font-size:11.5px;color:var(--muted);margin:-2px 6px 4px}
+.chat-empty{margin:auto;text-align:center;color:var(--muted);padding:30px 10px}
+.chat-empty-e{font-size:40px;margin-bottom:6px}
+.chat-older{align-self:center;margin:4px 0 8px}
+.chat-bar{display:flex;gap:8px;align-items:flex-end;padding:8px 0 4px;border-top:1px solid var(--line)}
+.chat-bar textarea{flex:1;resize:none;min-height:46px;max-height:140px;border-radius:23px;padding:12px 16px;font-size:16px;line-height:1.3;background:var(--surface);border:1px solid var(--line);color:inherit;font-family:inherit}
+.chat-send{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:0;background:var(--rose);color:var(--deep);display:flex;align-items:center;justify-content:center}
+.chat-send svg{width:22px;height:22px}
+</style>
 </head>
 <body>
 
@@ -792,6 +822,7 @@ const DEFAULTS = {
   rewards:{},
   push:{},
   dynamic:{},
+  chat:{},
   boundaries:{a:{}, b:{}, custom:[]}
 };
 
@@ -860,8 +891,8 @@ function pushSend(to, title, body, tag, remind){
 }
 function pushOn(k){ return Object.values((S.push||{})[k]||{}).some(Boolean); }
 /* Each person's alert preferences live in S.push["pref_a"/"pref_b"]. The server reads them too, for quiet hours and reminders. */
-const PING_CAT = {cards:"cards",mm:"match",did:"match",wyr:"wyr",td:"td",tda:"td",tdr:"td",ttl:"ttl",ttlg:"ttl",story:"ttl",askstory:"ttl",dice:"dice",dicer:"dice",daily:"daily",note:"note",reward:"reward"};
-const PING_GAMES = [["cards","🃏 Pillow Talk","Your turn, and when they finish a card"],["match","💞 Same Page","Matches and things checked off Our List"],["wyr","👆 This or That","When they've been swiping"],["td","😈 Run It","Truths, dares, answers and reactions"],["ttl","🧢 Cap or Facts","New rounds, guesses and stories"],["dice","🎲 Dice","Rolls and reactions"],["daily","💭 Question of the day","When they answer"],["note","💌 Notes","When they leave you one"],["reward","🎁 Rewards","When they cash one in"]];
+const PING_CAT = {cards:"cards",mm:"match",did:"match",wyr:"wyr",td:"td",tda:"td",tdr:"td",ttl:"ttl",ttlg:"ttl",story:"ttl",askstory:"ttl",dice:"dice",dicer:"dice",daily:"daily",note:"note",reward:"reward",chat:"chat"};
+const PING_GAMES = [["chat","💬 Messages","When they message you"],["cards","🃏 Pillow Talk","Your turn, and when they finish a card"],["match","💞 Same Page","Matches and things checked off Our List"],["wyr","👆 This or That","When they've been swiping"],["td","😈 Run It","Truths, dares, answers and reactions"],["ttl","🧢 Cap or Facts","New rounds, guesses and stories"],["dice","🎲 Dice","Rolls and reactions"],["daily","💭 Question of the day","When they answer"],["note","💌 Notes","When they leave you one"],["reward","🎁 Rewards","When they cash one in"]];
 const PREF_DEFAULT = {games:{}, quiet:{on:false,from:"23:00",to:"08:00"}, turn:{on:true,hours:4}, daily:{on:false,time:"20:00"}, owed:{on:false,day:0,time:"19:00"}, night:{on:false,days:[5,6],time:"21:00"}};
 function prefsOf(k){ const p=(S.push||{})["pref_"+k]||{}; const out=JSON.parse(JSON.stringify(PREF_DEFAULT)); for(const x in p) out[x]=(typeof p[x]==="object" && !Array.isArray(p[x])) ? Object.assign(out[x]||{}, p[x]) : p[x]; return out; }
 function setPref(path, val){
@@ -884,6 +915,7 @@ function goTo(tag){
   if(tag==="cards"){ if(!me){ askWho(); return; } tab="play"; }
   else if(GO_MAP[tag]){ tab="games"; gameTab=GO_MAP[tag]; }
   else if(tag==="reward"){ tab="rewards"; }
+  else if(tag==="chat"){ tab="chat"; }
   else tab="home";
   render(); window.scrollTo(0,0);
 }
@@ -1036,6 +1068,7 @@ function safeRender(){
   const a = document.activeElement;
   if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
   if(document.querySelector(".card.dragging")) return;
+  if(tab==="chat" && document.querySelector(".chat-list")){ chatPaint(); renderTabs(); return; }
   render();
 }
 function loadLocal(){ for(const k of Object.keys(DEFAULTS)){ const v=lsGet("ah_"+k,null); if(v) S[k]=Object.assign({},DEFAULTS[k],v);} }
@@ -1044,8 +1077,9 @@ function connect(){
   if(!room) return;
   swInit();
   pull();
-  setInterval(()=>{ if(document.visibilityState==="visible") pull(); }, 2500);
-  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") pull(); });
+  chatPull();
+  setInterval(()=>{ if(document.visibilityState==="visible"){ pull(); chatPull(); } }, 2500);
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible"){ pull(); chatPull(); chatMarkRead(); } });
 }
 
 /* ---------- helpers ---------- */
@@ -1220,14 +1254,15 @@ const ICON = {
   avatars:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 3l-4 3 2 4 2-1v12h8V9l2 1 2-4-4-3c-.5 1.6-2 2.6-4 2.6S8.5 4.6 8 3z"/></svg>',
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="11" height="16" rx="2"/><path d="M9 7l10 2-3 13-8-2"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
   memories:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
   limits:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
   settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'
 };
 function renderTabs(){
   const t=document.getElementById("tabs"); t.innerHTML="";
-  [["home","Home"],["rewards","Rewards"],["play","Play"],["limits","Boundaries","Limits"],["settings","Settings"]].forEach(([k,l,short])=>{
-    const b=$("button",{class:k==="play"?"tab-play":false,"aria-current":(tab===k||(k==="play"&&(tab==="games"||tab==="setup"))||(k==="rewards"&&tab==="avatars"))?"page":false,onclick:()=>{ if(k==="play"){ playEntry(); return; } tab=k;render();window.scrollTo(0,0)}}); b.innerHTML=ICON[k]; if(short){ b.setAttribute("aria-label",l); b.append($("span",{class:"lbl-full",text:l}),$("span",{class:"lbl-short",text:short})); } else b.append(l); t.append(b);
+  [["home","Home"],["rewards","Rewards"],["play","Play"],["chat","Messages","Chat"],["limits","Boundaries","Limits"],["settings","Settings"]].forEach(([k,l,short])=>{
+    const b=$("button",{class:k==="play"?"tab-play":false,"aria-current":(tab===k||(k==="play"&&(tab==="games"||tab==="setup"))||(k==="rewards"&&tab==="avatars"))?"page":false,onclick:()=>{ if(k==="play"){ playEntry(); return; } tab=k;render();window.scrollTo(0,0)}}); b.innerHTML=ICON[k]; if(k==="chat"){ const u=chatUnread(); if(u) b.append($("span",{class:"tab-dot",text:u>9?"9+":String(u)})); } if(short){ b.setAttribute("aria-label",l); b.append($("span",{class:"lbl-full",text:l}),$("span",{class:"lbl-short",text:short})); } else b.append(l); t.append(b);
   });
 }
 const LOGO_SVG = `<svg viewBox="0 0 200 200" role="img" aria-label="Y heart J"><g transform="rotate(-8 100 100)">
@@ -2050,6 +2085,106 @@ function wyrGuess(g){
   const q=totGuess.q, m=totGuess.m, o=wyrAns(q,other(me)); totGuess=null;
   const right = o && g===o.c; if(right) award(me,1,"you called it");
   totReveal={q, m, o:o?o.c:g, at:Date.now(), guess:g, right}; render();
+}
+
+/* ---------- Messages: a private chat for the two of you ---------- */
+const CHAT = {msgs: lsGet("ftl_chat",[]) || [], busy:false, older:true, draft:"", sending:false};
+const chatLast = () => CHAT.msgs.length ? CHAT.msgs[CHAT.msgs.length-1].id : 0;
+const chatRead = k => (S.chat||{})["read_"+k] || 0;
+function chatUnread(){ if(!me) return 0; const r=chatRead(me), o=other(me); return CHAT.msgs.filter(m=>m.by===o && m.id>r).length; }
+function chatKeep(){ lsSet("ftl_chat", CHAT.msgs.slice(-300)); }
+function chatAdd(list){
+  if(!list || !list.length) return false;
+  const have=new Set(CHAT.msgs.map(m=>m.id)); let added=false;
+  list.forEach(m=>{ if(!have.has(m.id)){ CHAT.msgs.push(m); added=true; } });
+  if(added){ CHAT.msgs.sort((x,y)=>x.id-y.id); chatKeep(); }
+  return added;
+}
+function chatMarkRead(){
+  if(!me || tab!=="chat" || document.visibilityState!=="visible") return;
+  const o=other(me), last=CHAT.msgs.filter(m=>m.by===o).pop(); if(!last || chatRead(me)>=last.id) return;
+  S.chat=Object.assign({}, S.chat||{}, {["read_"+me]:last.id}); save("chat",["read_"+me]);
+}
+async function chatPull(){
+  if(!room || CHAT.busy) return; CHAT.busy=true;
+  try{
+    const got=await rpc("ftl_chat_since",{p_room:room.id,p_secret:room.secret,p_after:chatLast()});
+    if(chatAdd(got)){ if(tab==="chat"){ chatMarkRead(); chatPaint(); } else renderTabs(); }
+  }catch(e){} finally{ CHAT.busy=false; }
+}
+async function chatOlder(){
+  const first=CHAT.msgs[0]; if(!first || !CHAT.older) return;
+  try{ const got=await rpc("ftl_chat_before",{p_room:room.id,p_secret:room.secret,p_before:first.id});
+    if(!got.length || got.length<200) CHAT.older=false;
+    const box=document.querySelector(".chat-list"), h=box?box.scrollHeight:0;
+    chatAdd(got); chatPaint(); const b2=document.querySelector(".chat-list"); if(b2) b2.scrollTop=b2.scrollHeight-h;
+  }catch(e){ toast("Couldn't load older messages."); }
+}
+async function chatSend(){
+  const inp=document.getElementById("chatIn"); const text=(inp.value||"").trim(); if(!text || !me || CHAT.sending) return;
+  CHAT.sending=true; inp.value=""; CHAT.draft=""; chatGrow(inp);
+  try{
+    const m=await rpc("ftl_chat_send",{p_room:room.id,p_secret:room.secret,p_by:me,p_body:text.slice(0,2000)});
+    chatAdd([m]); chatPaint(true);
+    notifyOther("chat", `${nm(me)} sent you a message 💬`, 20);
+  }catch(e){ inp.value=text; CHAT.draft=text; toast(/slow down/.test(e.message)?"Slow down a little 😅":"Didn't send. Check your connection."); }
+  finally{ CHAT.sending=false; inp.focus(); }
+}
+function chatGrow(t){ t.style.height="auto"; t.style.height=Math.min(t.scrollHeight,140)+"px"; }
+function chatDay(d){ const t=new Date(), y=new Date(Date.now()-864e5);
+  if(d.toDateString()===t.toDateString()) return "Today"; if(d.toDateString()===y.toDateString()) return "Yesterday";
+  return d.toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"}); }
+function chatTime(d){ return d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); }
+function chatListEl(){
+  const box=$("div",{class:"chat-list"}), o=other(me||"a");
+  if(CHAT.older && CHAT.msgs.length>=200) box.append($("button",{class:"btn small ghost chat-older",text:"Load older",onclick:chatOlder}));
+  if(!CHAT.msgs.length) box.append($("div",{class:"chat-empty"},$("div",{class:"chat-empty-e",text:"💬"}),$("p",{text:`Just you and ${nm(o)} in here. Say something.`})));
+  let day="", mineLast=null;
+  CHAT.msgs.forEach((m,i)=>{
+    const d=new Date(m.at), dk=d.toDateString();
+    if(dk!==day){ day=dk; box.append($("div",{class:"chat-day",text:chatDay(d)})); }
+    const mine=m.by===me, next=CHAT.msgs[i+1], tail=!next || next.by!==m.by || new Date(next.at)-d>5*60e3;
+    const b=$("div",{class:"chat-msg "+(mine?"me":"them")+(tail?" tail":"")},$("div",{class:"chat-bub",text:m.body}));
+    if(tail) b.append($("div",{class:"chat-time",text:chatTime(d)}));
+    box.append(b); if(mine) mineLast=m;
+  });
+  if(mineLast && chatRead(o)>=mineLast.id && CHAT.msgs[CHAT.msgs.length-1].by===me) box.append($("div",{class:"chat-seen",text:"Seen"}));
+  return box;
+}
+function chatPaint(force){
+  const old=document.querySelector(".chat-list"); if(!old) return;
+  const atBottom=old.scrollHeight-old.scrollTop-old.clientHeight<80;
+  const nu=chatListEl(); old.replaceWith(nu);
+  nu.style.height=old.style.height;
+  if(force || atBottom) nu.scrollTop=nu.scrollHeight; else nu.scrollTop=old.scrollTop;
+}
+/* Keep the chat filling the screen above the keyboard and the tab bar, on any phone. */
+function chatFit(){
+  const list=document.querySelector(".chat-list"), bar=document.querySelector(".chat-bar"); if(!list || !bar) return;
+  const vv=window.visualViewport, h=vv?vv.height:innerHeight, typing=document.activeElement && document.activeElement.id==="chatIn";
+  document.body.classList.toggle("chat-typing", !!typing);
+  const nav=document.querySelector("nav.tabs"), navH=(typing||!nav)?0:nav.offsetHeight;
+  const top=list.getBoundingClientRect().top + (vv?0:0);
+  list.style.height=Math.max(180, h - top - bar.offsetHeight - navH - 12)+"px";
+  const over=bar.getBoundingClientRect().bottom - (h - navH - 8); if(Math.abs(over)>1) list.style.height=Math.max(180, list.offsetHeight - over)+"px";
+  if(typing) list.scrollTop=list.scrollHeight;
+}
+try{ window.visualViewport && visualViewport.addEventListener("resize", ()=>{ if(tab==="chat") chatFit(); }); }catch(e){}
+addEventListener("resize", ()=>{ if(tab==="chat") chatFit(); });
+function viewChat(){
+  if(!me) return [$("div",{class:"card"},$("p",{text:"Pick whose phone this is first."}),$("button",{class:"btn",text:"Pick",onclick:askWho}))];
+  const P=nm(other(me));
+  const list=chatListEl();
+  const inp=$("textarea",{id:"chatIn",rows:"1",maxlength:"2000",placeholder:`Message ${P}`,enterkeyhint:"send",
+    oninput:e=>{ CHAT.draft=e.target.value; chatGrow(e.target); chatFit(); },
+    onfocus:()=>{ setTimeout(()=>{ window.scrollTo(0,0); chatFit(); },60); setTimeout(chatFit,350); }, onblur:()=>setTimeout(chatFit,60),
+    onkeydown:e=>{ if(e.key==="Enter" && !e.shiftKey && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){ e.preventDefault(); chatSend(); } }});
+  inp.value=CHAT.draft||"";
+  const send=$("button",{class:"chat-send","aria-label":"Send",onclick:chatSend});
+  send.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>';
+  const bar=$("div",{class:"chat-bar"},inp,send);
+  setTimeout(()=>{ chatGrow(inp); chatFit(); list.scrollTop=list.scrollHeight; chatMarkRead(); },0);
+  return [$("div",{class:"chat-head"},$("h2",{text:P}),$("p",{class:"muted",text:"Only you two can see this."})), list, bar];
 }
 
 /* ---- hub, inbox and alerts ---- */
@@ -3662,8 +3797,8 @@ function render(){
   document.querySelector("nav.tabs").hidden=false;
   if(!lsGet("ftl_onboarded",false)){ app.append(...viewOnboard()); document.querySelector("nav.tabs").hidden=true; return; }
   document.querySelector("nav.tabs").hidden=false;
-  document.body.classList.toggle("pat", tab==="home");
-  const v = tab==="rewards"?viewRewards():tab==="setup"?viewSetup():tab==="games"?viewGames():tab==="avatars"?viewAvatars():tab==="home"?viewHome():tab==="play"?viewPlay():tab==="memories"?viewMemories():tab==="limits"?viewBoundaries():viewSettings();
+  document.body.classList.toggle("pat", tab==="home"); document.body.classList.toggle("chatting", tab==="chat");
+  const v = tab==="rewards"?viewRewards():tab==="setup"?viewSetup():tab==="games"?viewGames():tab==="avatars"?viewAvatars():tab==="home"?viewHome():tab==="play"?viewPlay():tab==="memories"?viewMemories():tab==="limits"?viewBoundaries():tab==="chat"?viewChat():viewSettings();
   app.append(...v.flat().filter(Boolean)); renderTabs();
   if(tab==="play"){ const acts=[...app.querySelectorAll(":scope > .actions")]; if(acts.length){ const bar=$("div",{class:"playbar"}); acts.forEach(a=>bar.append(a)); app.append(bar); } app.append(gamesLink()); }
   settleTurnGames(); checkLevelUp(); checkIrl(); checkBoundsReveal(); checkDynReveal(); checkAvatarNews(); checkDailyNews(); checkGameNews(); checkRewardNews(); checkJarMilestone();
