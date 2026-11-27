@@ -423,6 +423,45 @@ nav.tabs button.tab-play[aria-current="page"]{background:var(--rose);color:var(-
 .overlay .box h2{font-size:26px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));z-index:70;max-width:calc(100% - 32px);text-align:center;background:var(--amber);color:var(--deep);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:500;z-index:30}
 @media (max-width:380px){.stats{grid-template-columns:1fr}}
+
+/* ---------- phone-first pass ---------- */
+button,a,summary,[role=switch]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px}
+#app summary{padding-top:11px;padding-bottom:11px}
+.g-details summary{font-size:14px}
+button.chip{min-height:40px;padding:8px 14px;font-size:14px}
+.stepper button{width:44px;height:44px}
+.switch{margin:7px 0}
+/* How it works toggle */
+.howto{font-size:14px;color:var(--muted);margin:-6px 0 -4px}
+.howto>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px!important;border:1px solid var(--line);border-radius:999px;font-size:13px}
+.howto>summary::-webkit-details-marker{display:none}
+.howto>summary::before{content:"?";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--rose);color:var(--deep);font-weight:700;font-size:12px}
+.howto p{margin:10px 2px 0;line-height:1.45}
+.howto .earn-t{color:var(--rose)}
+/* Game cards: big, card-shaped, thumbs at the bottom */
+.rt-card,.rt-pick,.tot-card,.match-card,.dz-card{--gc:#f4a6bf;min-height:min(62svh,540px);justify-content:space-between;gap:16px;padding:22px 18px;border-radius:24px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--gc) 20%,var(--bg2)) 0%,var(--bg2) 72%);border-color:color-mix(in srgb,var(--gc) 45%,var(--line));box-shadow:0 14px 40px #0006}
+.tot-card{--gc:#a99bff}
+.match-card{--gc:#ff8fb1}
+.dz-card{--gc:#ffd36e}
+.rt-pick{justify-content:center}
+.rt-card .wq,.tot-card .tot-text,.match-card .wq{font-size:clamp(27px,7.8vw,36px)!important;line-height:1.18;text-align:center;flex:1;display:flex;align-items:center;justify-content:center;margin:0!important;text-wrap:balance}
+.rt-card .eyebrow,.tot-card .eyebrow,.match-card .eyebrow,.dz-card .eyebrow{text-align:center}
+.rt-card .btn,.rt-pick .btn,.tot-card .btn,.match-card .btn,.dz-card .btn{min-height:54px;font-size:17px}
+.rt-card .btn.small,.dz-card .btn.small{min-height:44px;font-size:14px}
+.rt-card>.row,.dz-card>.row{flex-direction:column;align-items:stretch;gap:10px}
+.rt-card>.row>.btn,.dz-card>.row>.btn{width:100%;justify-content:center;text-align:center}
+.rt-pick .row .btn{min-height:120px;font-size:24px;font-family:var(--display)}
+.tot-btns{gap:8px}
+.tot-btns .btn{flex:1;padding-left:6px;padding-right:6px}
+.dz-card .dice-row{gap:8px}
+.dz-card .die{min-height:112px;font-size:17px;line-height:1.25;padding:10px 6px;display:grid;place-items:center;text-align:center}
+.rt-card textarea,.dz-card textarea{min-height:110px}
+/* Pillow Talk card a little bigger on phones */
+.card .text{font-size:clamp(28px,8.2vw,38px)}
+.card{max-height:max(360px,calc(100svh - 400px))}
+@media (max-height:700px){.rt-card,.rt-pick,.tot-card,.match-card,.dz-card{min-height:56svh}}
 </style>
 <style>[hidden]{display:none!important}html{padding-top:env(safe-area-inset-top,0px)}body{margin:0}</style>
 </head>
@@ -1940,21 +1979,21 @@ function viewDice2(){
   const ansLine=x=>{ const a=dzA(x.id); if(!a) return null; return $("div",{class:"g-text",text: a.how==="phone" ? `${x.by===me?P:"You"}: told ${x.by===me?"you":himHerOf(o)} on the phone` : a.how==="did" ? `${x.by===me?P:"You"}: did it 😏` : `${x.by===me?P:"You"}: ${a.text}`}); };
   if(!cur){
     if(turn===o) out.push($("div",{class:"form"},$("h3",{style:"font-size:20px",text:`${P}'s turn to roll for you`}),$("a",{class:"btn small",style:"align-self:flex-start",href:nudgeLink("Your turn to roll the dice for me 🎲"),text:`Text ${P} it's ${hisHer(o)} turn`})));
-    else out.push($("div",{class:"form"},$("h3",{style:"font-size:20px",text:`Roll for ${P}`}), dice(dzRoll),
+    else out.push($("div",{class:"form dz-card"},$("h3",{style:"font-size:22px;text-align:center",text:`Roll for ${P}`}), dice(dzRoll),
       $("div",{class:"row",style:"gap:8px"},
         $("button",{class:"btn"+(dzRoll?"":" primary"),onclick:()=>{ rollDice(); dzRoll=diceRoll; render(); },text:dzRoll?"Roll again":"Roll"}),
         dzRoll ? $("button",{class:"btn primary",onclick:dzSend,text:`Send it to ${P}`}) : null)));
   } else if(cur.by===me){
     const a=dzA(cur.id), r=dzR(cur.id);
-    out.push($("div",{class:"form"},$("div",{class:"eyebrow",text:`You rolled for ${P}`}),dice(cur.roll),
+    out.push($("div",{class:"form dz-card"},$("div",{class:"eyebrow",text:`You rolled for ${P}`}),dice(cur.roll),
       !a ? $("p",{class:"muted",style:"margin:0;font-size:14px",text: r&&r.r==="again" ? `You asked for it again, better. Waiting on ${P}.` : `Waiting on ${P} to show you how.`}) : ansLine(cur),
       a ? $("p",{style:"margin:0;font-weight:600",text:"How'd it do?"}) : null,
       a ? $("div",{class:"row",style:"gap:8px"},$("button",{class:"btn primary",onclick:()=>dzRate(cur,"fire"),text:"🔥 Perfect"}),$("button",{class:"btn",onclick:()=>dzRate(cur,"again"),text:"😏 Again, but better"})) : null));
   } else {
     const a=dzA(cur.id), r=dzR(cur.id);
-    if(a) out.push($("div",{class:"form"},$("div",{class:"eyebrow",text:`${P} rolled for you`}),dice(cur.roll),ansLine(cur),$("p",{class:"muted",style:"margin:0;font-size:14px",text:`Waiting on ${P} to rate it.`})));
+    if(a) out.push($("div",{class:"form dz-card"},$("div",{class:"eyebrow",text:`${P} rolled for you`}),dice(cur.roll),ansLine(cur),$("p",{class:"muted",style:"margin:0;font-size:14px",text:`Waiting on ${P} to rate it.`})));
     else { const box=$("textarea",{id:"dzIn",maxlength:"600",placeholder:`Tell ${P} exactly how you'd do it…`});
-      out.push($("div",{class:"form rt-card"},$("div",{class:"eyebrow",text: r&&r.r==="again" ? `${P} wants it again, but better 😏` : `${P} rolled for you`}),dice(cur.roll),
+      out.push($("div",{class:"form rt-card dz-card"},$("div",{class:"eyebrow",text: r&&r.r==="again" ? `${P} wants it again, but better 😏` : `${P} rolled for you`}),dice(cur.roll),
         together ? null : box,
         $("div",{class:"row",style:"gap:8px;flex-wrap:wrap"},
           together ? $("button",{class:"btn primary",onclick:()=>dzAnswer(cur,"","did"),text:"I did it 😏"})
@@ -2038,7 +2077,8 @@ function viewGames(){
   const g=GAMES.find(x=>x.id===gameTab);
   if(g){
     out.push($("div",{class:"row",style:"gap:10px;align-items:center"},$("button",{class:"btn small ghost",onclick:()=>{ gameTab=null; render(); window.scrollTo(0,0); },text:"← Games"}),$("h2",{style:"font-size:24px;margin:0",text:`${g.emoji} ${g.name}`})));
-    out.push(earnLine(g.id), sentBar(g.id), ...g.view());
+    const v=g.view(); let intro=null; if(v[0] && v[0].tagName==="P" && v[0].classList.contains("muted")) intro=v.shift();
+    out.push($("details",{class:"howto"},$("summary",{text:"How it works"}), intro?$("p",{text:intro.textContent}):null, $("p",{class:"earn-t",text:EARN[g.id]})), sentBar(g.id), ...v);
     return out;
   }
   out.push($("h2",{style:"font-size:26px",text:"Games"}),
@@ -3550,56 +3590,41 @@ let ob = 0;
 function obDone(next){ lsSet("ftl_onboarded", true); tab = next||"home"; render(); window.scrollTo(0,0); }
 function obGo(i){ ob=i; render(); window.scrollTo(0,0); }
 function viewOnboard(){
-  const total=8, partner=me?nm(other(me)):"your person";
+  const total=6, partner=me?nm(other(me)):"your person";
   const dots=$("div",{class:"obdots","aria-label":`Step ${ob+1} of ${total}`},Array.from({length:total},(_,i)=>$("i",{class:i<=ob?"on":""})));
   const next=(label,fn)=>$("button",{class:"btn primary wbig",onclick:fn||(()=>obGo(ob+1)),text:label||"Next"});
   const back=()=>ob>0?$("button",{class:"btn ghost",style:"align-self:center",onclick:()=>obGo(ob-1),text:"Back"}):null;
   const c=[];
   if(ob===0){
     const logo=$("div",{class:"logo",style:"width:120px;height:120px;align-self:center"}); logo.innerHTML=LOGO_SVG;
-    c.push(logo,$("h2",{class:"wq",style:"text-align:center",text:"Welcome to For the Lovers"}),
-      $("p",{class:"wp",style:"text-align:center",text:`A game night for ${nm("a")} and ${nm("b")}, no matter how many miles are in between. You draw cards, take turns, and the night warms up on its own.`}),
-      $("p",{class:"wp muted",style:"text-align:center",text:"This takes about two minutes."}),next("Let's go"));
+    c.push(logo,$("h2",{class:"wq",style:"text-align:center",text:"For the Lovers"}),
+      $("p",{class:"wp",style:"text-align:center",text:`Game night for ${nm("a")} and ${nm("b")}, no matter the miles.`}),
+      next("Let's go"));
   } else if(ob===1){
-    c.push($("h2",{class:"wq",text:"Who's holding this phone?"}),$("p",{class:"wp",text:"So the game knows whose cards to deal here."}),
+    c.push($("h2",{class:"wq",text:"Who's holding this phone?"}),
       $("div",{class:"wans"},["a","b"].map(k=>$("button",{class:"wbtn wb-yes","aria-pressed":String(me===k),onclick:()=>{me=k;lsSet("ah_me",k);obGo(2);},text:`I'm ${nm(k)}`}))));
   } else if(ob===2){
-    c.push($("h2",{class:"wq",text:"How a night works"}),
-      $("p",{class:"wp",text:`You take turns. Draw a card, read it to ${partner} out loud, then tap Done. Then it's ${partner}'s turn on their phone.`}),
-      $("div",{class:"wkey"},HEAT.map((lv,i)=>$("div",{},$("b",{text:`${LEVEL_EMOJI[i]} ${lv.name}`}),` — ${lv.sub}.`))),
-      $("p",{class:"wp",text:"Every night starts soft and moves up a level every few cards. Don't like a card? Swipe it away and you'll get another one like it."}),
+    c.push($("h2",{class:"wq",text:"How it works"}),
+      $("div",{class:"wkey"},
+        $("div",{},$("b",{text:"🃏 Pillow Talk: "}),`take turns drawing cards and reading them to ${partner}. It heats up as the night goes.`),
+        $("div",{},$("b",{text:"🎲 The games: "}),"Run It, Dice, This or That and more. Play on your own time. One of you does it, the other confirms."),
+        $("div",{},$("b",{text:"♥ Hearts: "}),"everything you play earns hearts. Spend them on real-life rewards.")),
       next(),back());
   } else if(ob===3){
-    c.push($("h2",{class:"wq",text:"Hearts and avatars"}),
-      $("p",{class:"wp",text:`Every card and every game you play earns hearts. Each night you pick a costume for ${partner}'s avatar, and every heart you earn takes a piece off, automatically. Your hearts still go in the bank for real-life rewards. Undress ${me==="b"?"her":"him"} completely and you win a free reward from your reward bank.`}),
-      $("p",{class:"wp",text:"First, make your avatar look like you."}),
-      $("div",{style:"align-self:center"},avatarEl(me||"a",{label:"Your avatar"})),
-      avatarEditor(), next(), back());
-  } else if(ob===4){
     const swIn=$("input",{id:"obSw",value:S.settings.safeword||"",placeholder:"Something you'd never say by accident",maxlength:"40"});
-    swIn.addEventListener("change",()=>{ S.settings=Object.assign({},S.settings,{safeword:swIn.value.trim().slice(0,40)}); save("settings"); });
     c.push($("h2",{class:"wq",text:"Pick a safeword"}),
-      $("p",{class:"wp",text:"If either of you says it, everything stops, no questions asked. The game reminds you of it before things get spicy each night, and the Safeword button on the Play screen cools the night down to sweet cards."}),
-      $("div",{class:"field"},$("label",{for:"obSw",text:"Your safeword (you two share one)"}),swIn),
-      next(S.settings.safeword?"Next":"Next, or skip for now",()=>{ const v=swIn.value.trim(); if(v!==(S.settings.safeword||"")){ S.settings=Object.assign({},S.settings,{safeword:v.slice(0,40)}); save("settings"); } obGo(5); }),back());
-  } else if(ob===5){
+      $("p",{class:"wp",text:"If either of you says it, everything stops. No questions."}),
+      $("div",{class:"field"},$("label",{for:"obSw",text:"You two share one"}),swIn),
+      next("Next",()=>{ const v=swIn.value.trim(); if(v!==(S.settings.safeword||"")){ S.settings=Object.assign({},S.settings,{safeword:v.slice(0,40)}); save("settings"); } obGo(4); }),back());
+  } else if(ob===4){
     c.push($("h2",{class:"wq",text:"Your boundaries"}),
-      $("p",{class:"wp",text:`Boundaries is where you each say what you're into, what's a maybe, and what's a no. A No from either of you means those cards never come up. ${partner} will see your answers and you'll see theirs.`}),
-      $("p",{class:"wp",text:"The walkthrough asks one question at a time and explains each one in plain words. It takes about five minutes."}),
+      $("p",{class:"wp",text:`Say what you're into, what's a maybe, and what's a no. Anything that's a no for either of you never comes up. Your answers stay private until you've both finished.`}),
       next("Start the walkthrough",()=>{ lsSet("ftl_onboarded",true); ob=0; tab="limits"; wizStart(); }),
-      $("button",{class:"btn ghost",style:"align-self:center",onclick:()=>obGo(6),text:"Do it later"}),back());
-  } else if(ob===6){
-    c.push($("h2",{class:"wq",text:"Make it an app"}),
-      $("p",{class:"wp",text:"Put the game on your home screen so it opens like an app."}),
-      $("div",{class:"wkey"},
-        $("div",{},$("b",{text:"iPhone and iPad: "}),"In Safari, tap the Share button, then Add to Home Screen. Open the game from that icon."),
-        $("div",{},$("b",{text:"Android: "}),"In Chrome, tap the ⋮ menu, then Add to Home screen.")),
-      $("p",{class:"wp",text:`Then turn on alerts, so you get a ping when ${partner} answers or it's your turn.`}),
-      pushHereOn() ? $("p",{class:"wp muted",text:"Alerts are on for this device 🔔"}) : $("button",{class:"btn",style:"align-self:flex-start",onclick:()=>pushEnable(),text:"🔔 Turn on alerts"}),
-      next(),back());
+      $("button",{class:"btn ghost",style:"align-self:center",onclick:()=>obGo(5),text:"Do it later"}),back());
   } else {
     c.push($("div",{class:"lu-emoji",style:"text-align:center",text:"💕"}),$("h2",{class:"wq",style:"text-align:center",text:"You're all set"}),
-      $("p",{class:"wp",style:"text-align:center",text:`Leave ${partner} a note on Home, or start your first game night.`}),
+      pushHereOn() ? null : $("button",{class:"btn",style:"align-self:center",onclick:()=>pushEnable(),text:"🔔 Turn on alerts"}),
+      $("p",{class:"wp muted",style:"text-align:center;font-size:14px",text:"Tip: add the game to your Home Screen so it opens like an app."}),
       next("Start game night",()=>{ obDone("play"); }),
       $("button",{class:"btn ghost",style:"align-self:center",onclick:()=>obDone("home"),text:"Go to Home"}));
   }
