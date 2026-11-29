@@ -569,7 +569,7 @@ sweet:[
  {t:"Tell {you} what you'd make them for breakfast right now."},
  {t:"Name a song that feels like {you}. Play 30 seconds of it."},
  {t:"Tell {you} something they did lately that made your week easier."},
- {t:"Say “I love you” to {you} in the most dramatic way you can."},
+ {t:"Say “I love you” to {you} like you're in a movie. Commit."},
  {t:"Tell {you} which goal of theirs you believe in most, and why."},
  {t:"Record a voice note {you} can play when they miss you."},
  {t:"Make up a brand new pet name for {you}, right now."},
@@ -593,7 +593,7 @@ flirty:[
  {t:"Tell {you} the last time you thought about them and got flustered."},
  {t:"Tell {you} the part of them you miss most, and why."},
  {t:"Say {you}'s name the way you'd say it in bed.", g:["talk"]},
- {t:"Tell {you} what you're craving. It's not food.", g:["talk"]},
+ {t:"Tell {you} what you been wanting all day.", g:["talk"]},
  {t:"Tell {you} the last thing they said that stuck with you all day."},
  {t:"Tell {you} what you'd see right now if you could see them."},
  {t:"Drop your voice low and keep it there for the rest of this round."},
@@ -677,25 +677,25 @@ wild:[
  {t:"Send {you} a song every day this week. No explanation."}
 ],
 brat:[
- {r:"brat", t:"Refuse the next card. Make {tamer} convince you to do it."},
- {r:"brat", t:"Ignore {tamer}'s next instruction on purpose. See what happens."},
- {r:"brat", t:"Next time {tamer} tells you what to do, sigh like it's a whole lot. Then do it slow."},
- {r:"brat", t:"Talk back for the next two cards. Every smart remark costs you a penalty {tamer} picks."},
- {r:"brat", t:"Do the opposite of what {tamer} asks next. Then take your consequence."},
- {r:"brat", t:"Make {tamer} ask nicely three times before you do anything."},
- {r:"brat", t:"Tease {tamer} for one full minute. He has to stay quiet the whole time.", g:["talk"]},
+ {r:"brat", t:"Next card he gives you, act like you gotta think about it. Make {tamer} sell it."},
+ {r:"brat", t:"Next thing {tamer} asks for, give him almost what he asked for. Not quite."},
+ {r:"brat", t:"Next time {tamer} tells you what to do, sigh like it's a lot. Do it anyway. Slow."},
+ {r:"brat", t:"Get a little smart with {tamer} for the next two cards. See how long he lets it slide."},
+ {r:"brat", t:"Next time {tamer} asks you for something, hit him with “why should I?”"},
+ {r:"brat", t:"Make {tamer} ask nice. Twice."},
+ {r:"brat", t:"Tease {tamer} for a full minute. He can't say nothing back.", g:["talk"]},
  {r:"brat", t:"Start telling {tamer} something good, then stop. Make him ask for the rest."},
- {r:"brat", t:"Next time {tamer} tells you to do something, say “make me.”"},
+ {r:"brat", t:"Next time {tamer} tells you to do something, just say “maybe.” Nothing else."},
  {r:"brat", t:"Leave {tamer} on read for two minutes. Then reply like nothing happened."},
- {r:"tamer", t:"{brat} has been mouthy. Pick her consequence and make her do it right now."},
- {r:"tamer", t:"{brat} doesn't get to talk for the next two minutes. Only “yes sir.”", g:["control"]},
+ {r:"tamer", t:"{brat} been real sassy tonight. You decide what she owes you."},
+ {r:"tamer", t:"{brat} only gets to say “yes” for the next two minutes. Ask her whatever you want.", g:["control"]},
  {r:"tamer", t:"Make {brat} say “please” properly before anyone draws another card."},
- {r:"tamer", t:"Offer {brat} a deal: if she behaves for three cards, she picks what happens next."},
- {r:"tamer", t:"From now on, every smart remark from {brat} gets a consequence you pick on the spot."},
+ {r:"tamer", t:"Make {brat} a deal: if she acts right for three cards, she picks what happens next."},
+ {r:"tamer", t:"Every time {brat} gets slick from here on, she owes you a kiss, a pic, or whatever you name."},
  {r:"tamer", t:"Tell {brat} exactly what she's going to do next, and how slowly.", g:["control","talk"]},
- {r:"tamer", t:"Make {brat} apologize for her attitude. You decide if it counts."},
- {r:"tamer", t:"{brat}'s been talking slick. Tell her, low and slow, what happens if she keeps it up.", g:["talk"]},
- {r:"tamer", t:"Text {brat} three rules for the rest of tonight. Every break costs her a dare you pick.", g:["control"]}
+ {r:"tamer", t:"Make {brat} sweet-talk you till you're over it."},
+ {r:"tamer", t:"{brat} been talking slick. Tell her, low and slow, what you'd do about it if you were there.", g:["talk"]},
+ {r:"tamer", t:"Text {brat} three little rules for tonight. If she slips, she owes you one.", g:["control"]}
 ],
 jyesno:[
  {r:"tamer", lvl:1, t:"You think about me when you're laying down at night?"},
@@ -704,8 +704,8 @@ jyesno:[
  {r:"tamer", lvl:1, t:"Is there something I do that turns you on and I don't even know it?"},
  {r:"tamer", lvl:1, t:"You like it when I'm the one who starts it?"},
  {r:"tamer", lvl:1, t:"What you think about my voice when I just woke up?"},
- {r:"tamer", lvl:2, t:"Do you lowkey like it when I tell you what to do?", g:["control"]},
- {r:"tamer", lvl:2, t:"Be honest… you be giving me a hard time on purpose just to see what I'll do?", g:["brat"]},
+ {r:"tamer", lvl:2, t:"You like it when I tell you what to do?", g:["control"]},
+ {r:"tamer", lvl:2, t:"You be giving me a hard time on purpose just to see what I'll do?", g:["brat"]},
  {r:"tamer", lvl:2, t:"Would you want me taking charge more?", g:["control"]},
  {r:"tamer", lvl:2, t:"You like it when I take my time with you?"},
  {r:"tamer", lvl:2, t:"Want me to just tell you exactly what I want?", g:["talk"]},
@@ -728,24 +728,24 @@ function fits(m){ return m!=="C"; }
 const MISSION_MODE = {1:"C",2:"C",4:"V",7:"V",10:"C",11:"C"};
 /* Deep Talk, Yes or No and Yes Sir decks. r:"brat" = Her draws it and asks Him. lvl = earliest heat stage it can show up. */
 CARDS.deep = [{"t": "What happened while we weren't talking that you wish I was there for?"}, {"t": "What was the hardest year you went through that I don't even know about?"}, {"t": "Who held you down when I wasn't around?"}, {"t": "What did you do back then that you're proud of that I never got to see?"}, {"t": "When you thought about me back then, what was going through your head?"}, {"t": "Was there ever a time you almost hit me up and didn't? What stopped you?"}, {"t": "What did those years apart teach you about love?"}, {"t": "What's something about you now that the old me wouldn't even recognize?"}, {"t": "What do you need more of in your life right now?"}, {"t": "What's been on your mind lately that you haven't told anybody?"}, {"t": "What does a good day look like for you these days?"}, {"t": "What are you still working on in yourself?"}, {"t": "What's something you used to believe that you don't anymore?"}, {"t": "When do you feel the most like you?"}, {"t": "What's something people always get wrong about you?"}, {"t": "How do you know when somebody really loves you?"}, {"t": "When you're upset, you want space or you want me closer?"}, {"t": "What do I do that makes you feel safe with me?"}, {"t": "What's something from back in the day you want us to do different this time?"}, {"t": "Is there anything from back then that still sits with you sometimes?"}, {"t": "What could I do that would make you trust me even more?"}, {"t": "When you're going through it, how do you want me to show up for you?"}, {"t": "What's one thing I could do that would make you feel chosen?"}, {"t": "If we woke up living together tomorrow, what's our first Sunday looking like?"}, {"t": "If one of us got a big opportunity in another city, how would we figure it out?"}, {"t": "If money got tight, how would you want us to handle it?"}, {"t": "If we really didn't agree on something big, how would we work it out?"}, {"t": "If my girls needed a lot of my time, how would you want to fit into that?", "r": "brat"}, {"t": "Five years from now, what does a regular Tuesday look like for us?"}, {"t": "If something ever came up that you were scared to tell me, how could I make it easier for you to come to me?"}, {"t": "When we're old, what do you hope people say about us?"}, {"t": "What's one thing about us you never want to lose?"}, {"t": "What's a dream you'd want me to help you make happen?"}, {"t": "What does being committed mean to you at this point in your life?"}, {"t": "What's something we should figure out now before it ever turns into a problem?"}, {"t": "What's a tradition you want us to start, just us?"}, {"t": "What's one promise you know you can keep with me?"}, {"t": "What's one promise you want from me?"}];
-CARDS.yesno = [{"t": "Real question… do you think about me in the shower?", "r": "brat", "lvl": 1, "g": []}, {"t": "You ever replay one of our nights in your head while you're at work?", "r": "brat", "lvl": 1, "g": []}, {"t": "Do you like it when I'm the one who starts it?", "r": "brat", "lvl": 1, "g": []}, {"t": "What happens to you when I talk slow and low like this?", "r": "brat", "lvl": 1, "g": []}, {"t": "You ever had a dream about me you never told me about?", "r": "brat", "lvl": 1, "g": []}, {"t": "Be honest… you like it when I wear your clothes?", "r": "brat", "lvl": 1, "g": []}, {"t": "Is there an outfit of mine you secretly want me to wear more?", "r": "brat", "lvl": 1, "g": []}, {"t": "Be honest… do you like it when I take over a little?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "You like it when I act up and you gotta put me in my place?", "r": "brat", "lvl": 2, "g": ["brat"]}, {"t": "Do you want me to just tell you what I want, out loud?", "r": "brat", "lvl": 2, "g": ["talk"]}, {"t": "You like being teased till you can't take it no more?", "r": "brat", "lvl": 2, "g": []}, {"t": "Have you ever thought about role play with me?", "r": "brat", "lvl": 2, "g": ["fantasy"]}, {"t": "Do you like it when I get loud?", "r": "brat", "lvl": 2, "g": ["talk"]}, {"t": "Would you let me blindfold you?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "Tell the truth… you like it when I boss you around a little?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "What does it do to you when I say your name in the moment?", "r": "brat", "lvl": 2, "g": ["talk"]}, {"t": "If I sent you a pic out of nowhere, would you want that?", "r": "brat", "lvl": 2, "g": ["photos"]}, {"t": "Do you like your hair getting pulled?", "r": "brat", "lvl": 3, "g": ["rough"]}, {"t": "Would you want to pull my hair?", "r": "brat", "lvl": 3, "g": ["rough"]}, {"t": "Okay… spanking. You want to give it, get it, or both?", "r": "brat", "lvl": 3, "g": ["rough"]}, {"t": "Okay, random question… have you ever thought about being tied up?", "r": "brat", "lvl": 3, "g": ["rough", "control"]}, {"t": "Would you want to tie me up?", "r": "brat", "lvl": 3, "g": ["rough", "control"]}, {"t": "You like it when I'm on top?", "r": "brat", "lvl": 3, "g": []}, {"t": "Have you ever tried edging? Stopping right before and starting over?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "Would you be down to try a toy together?", "r": "brat", "lvl": 3, "g": ["toys"]}, {"t": "Is there something you've wanted to try with me but never asked?", "r": "brat", "lvl": 3, "g": ["fantasy"]}, {"t": "You like it when I tell you what I'm doing to myself while we're on the phone?", "r": "brat", "lvl": 3, "g": ["self", "talk"]}, {"t": "How would you feel about me waking you up in a freaky way?", "r": "brat", "lvl": 3, "g": []}, {"t": "Is there a spot on your body nobody ever gave enough attention to?", "r": "brat", "lvl": 3, "g": ["talk"]}, {"t": "If I said “tonight, anything you want,” you already know what you'd pick?", "r": "brat", "lvl": 3, "g": ["fantasy"]}];
-CARDS.yessir = [{"t": "You like it when I listen to you, huh?", "r": "brat", "lvl": 1, "g": []}, {"t": "Do you like being the one who decides what we do?", "r": "brat", "lvl": 1, "g": []}, {"t": "What does it do to you when I say “yes sir,” even playing?", "r": "brat", "lvl": 1, "g": []}, {"t": "You like it when I get a little mouthy with you?", "r": "brat", "lvl": 1, "g": []}, {"t": "Can you tell when I'm trying to get a reaction out of you?", "r": "brat", "lvl": 1, "g": []}, {"t": "You like being the one I come to when I need something?", "r": "brat", "lvl": 1, "g": []}, {"t": "Be honest… you like it when I give you a hard time on purpose?", "r": "brat", "lvl": 2, "g": []}, {"t": "Would you want to be the one who puts me in my place?", "r": "brat", "lvl": 2, "g": []}, {"t": "How does it feel when I ask you for permission?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "Tell the truth… you like knowing you can get me to behave, don't you?", "r": "brat", "lvl": 2, "g": []}, {"t": "If you gave me one rule for tonight, what would it be?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "If you gave me a rule and I broke it, what would happen?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "Would you want to tell me exactly what to do, step by step?", "r": "brat", "lvl": 3, "g": ["control", "talk"]}, {"t": "What if I had to wait for your permission before I did anything?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "What would you do if I started begging?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "What would you want me to call you when you're in charge?", "r": "brat", "lvl": 3, "g": []}, {"t": "What if I wasn't allowed to talk until you said so?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "Do you want to be the one who decides when I'm done?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "Do you like being in charge when we play?", "r": "brat", "lvl": 3, "g": []}, {"t": "Want me to keep acting up so you gotta keep handling me?", "r": "brat", "lvl": 3, "g": []}, {"t": "Should you be in charge more often?", "r": "brat", "lvl": 3, "g": []}];
+CARDS.yesno = [{"t": "Do you think about me in the shower?", "r": "brat", "lvl": 1, "g": []}, {"t": "You ever replay one of our nights in your head while you're at work?", "r": "brat", "lvl": 1, "g": []}, {"t": "Do you like it when I'm the one who starts it?", "r": "brat", "lvl": 1, "g": []}, {"t": "What happens to you when I talk slow and low like this?", "r": "brat", "lvl": 1, "g": []}, {"t": "You ever had a dream about me you never told me about?", "r": "brat", "lvl": 1, "g": []}, {"t": "You like it when I wear your clothes?", "r": "brat", "lvl": 1, "g": []}, {"t": "Is there an outfit of mine you secretly want me to wear more?", "r": "brat", "lvl": 1, "g": []}, {"t": "You like it when I take over a little?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "You like it when I give you a little attitude?", "r": "brat", "lvl": 2, "g": ["brat"]}, {"t": "Do you want me to just tell you what I want, out loud?", "r": "brat", "lvl": 2, "g": ["talk"]}, {"t": "You like being teased till you can't take it no more?", "r": "brat", "lvl": 2, "g": []}, {"t": "Have you ever thought about role play with me?", "r": "brat", "lvl": 2, "g": ["fantasy"]}, {"t": "Do you like it when I get loud?", "r": "brat", "lvl": 2, "g": ["talk"]}, {"t": "Would you let me blindfold you?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "You like when I boss you around a little?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "What does it do to you when I say your name in the moment?", "r": "brat", "lvl": 2, "g": ["talk"]}, {"t": "If I sent you a pic out of nowhere, would you want that?", "r": "brat", "lvl": 2, "g": ["photos"]}, {"t": "Do you like your hair getting pulled?", "r": "brat", "lvl": 3, "g": ["rough"]}, {"t": "Would you want to pull my hair?", "r": "brat", "lvl": 3, "g": ["rough"]}, {"t": "Spanking. Giving, getting, or both?", "r": "brat", "lvl": 3, "g": ["rough"]}, {"t": "You ever thought about being tied up?", "r": "brat", "lvl": 3, "g": ["rough", "control"]}, {"t": "Would you want to tie me up?", "r": "brat", "lvl": 3, "g": ["rough", "control"]}, {"t": "You like it when I'm on top?", "r": "brat", "lvl": 3, "g": []}, {"t": "Have you ever tried edging? Stopping right before and starting over?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "Would you be down to try a toy together?", "r": "brat", "lvl": 3, "g": ["toys"]}, {"t": "Is there something you've wanted to try with me but never asked?", "r": "brat", "lvl": 3, "g": ["fantasy"]}, {"t": "You like it when I tell you what I'm doing to myself while we're on the phone?", "r": "brat", "lvl": 3, "g": ["self", "talk"]}, {"t": "How would you feel about me waking you up in a freaky way?", "r": "brat", "lvl": 3, "g": []}, {"t": "Is there a spot on your body nobody ever gave enough attention to?", "r": "brat", "lvl": 3, "g": ["talk"]}, {"t": "If I said “tonight, anything you want,” you already know what you'd pick?", "r": "brat", "lvl": 3, "g": ["fantasy"]}];
+CARDS.yessir = [{"t": "You like it when I listen to you, huh?", "r": "brat", "lvl": 1, "g": []}, {"t": "Do you like being the one who decides what we do?", "r": "brat", "lvl": 1, "g": []}, {"t": "What does it do to you when I say “yes sir,” even playing?", "r": "brat", "lvl": 1, "g": []}, {"t": "You like it when I get a little mouthy with you?", "r": "brat", "lvl": 1, "g": []}, {"t": "Can you tell when I'm trying to get a reaction out of you?", "r": "brat", "lvl": 1, "g": []}, {"t": "You like being the one I come to when I need something?", "r": "brat", "lvl": 1, "g": []}, {"t": "You like it when I give you a hard time on purpose?", "r": "brat", "lvl": 2, "g": []}, {"t": "When I'm being difficult, you like being the one who deals with me?", "r": "brat", "lvl": 2, "g": []}, {"t": "How does it feel when I ask you for permission?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "You like knowing you can get me to act right, huh?", "r": "brat", "lvl": 2, "g": []}, {"t": "If you gave me one rule for tonight, what would it be?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "If you gave me a rule and I broke it, what would happen?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "Would you want to tell me exactly what to do, step by step?", "r": "brat", "lvl": 3, "g": ["control", "talk"]}, {"t": "What if I had to wait for your permission before I did anything?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "What would you do if I started begging?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "What would you want me to call you when you're in charge?", "r": "brat", "lvl": 3, "g": []}, {"t": "What if I wasn't allowed to talk until you said so?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "Do you want to be the one who decides when I'm done?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "Do you like being in charge when we play?", "r": "brat", "lvl": 3, "g": []}, {"t": "Should I keep giving you a hard time?", "r": "brat", "lvl": 3, "g": []}, {"t": "Should you be in charge more often?", "r": "brat", "lvl": 3, "g": []}];
 
 /* Together: cards for when you're in the same room. Only in play during the visit (see irlOn). */
-CARDS.irl = [{"t": "Put a song on and dance with {you}. Right where you're standing.", "lv": [0, 1]}, {"t": "Look at {you} for one full minute. No talking, no laughing.", "lv": [0, 1]}, {"t": "Say the thing you always say to {you} on the phone. Face to face this time.", "lv": [0, 1]}, {"t": "Tell {you} what you missed most. Don't say everything.", "lv": [0, 1]}, {"t": "Rub {you}'s feet or shoulders for five minutes. {you} picks.", "lv": [0]}, {"t": "Feed {you} the first bite.", "lv": [0]}, {"t": "Lay up on {you} for two songs. That's the whole card.", "lv": [0, 1]}, {"t": "Phones down for the next three cards. First one to pick theirs up owes a kiss wherever the other one says.", "lv": [0, 1]}, {"t": "Kiss {you} like you been waiting months. Because you have.", "lv": [1, 2]}, {"t": "Tell {you} what you wanted to do the second you saw them. In their ear.", "lv": [1, 2], "g": ["talk"]}, {"t": "Undo one thing on {you}. Just one.", "lv": [1]}, {"t": "Kiss {you}'s neck for a minute. No touching back.", "lv": [1, 2]}, {"r": "tamer", "t": "Pull {brat} on your lap. Tell her how long you been waiting on this.", "lv": [1, 2]}, {"r": "brat", "t": "Get on {tamer}'s lap. Tell him what you been thinking about at night.", "lv": [1, 2], "g": ["talk"]}, {"t": "Show {you} every spot you missed. Touch it, then say it.", "lv": [1]}, {"t": "Ask {you} for one thing before the 12th. Then make it happen.", "lv": [1]}, {"r": "tamer", "t": "Tell {brat} the one thing about her you kept thinking about while you were gone.", "lv": [1]}, {"r": "tamer", "t": "Take {brat}'s clothes off yourself. Tell her what you're doing to every spot as it comes off.", "lv": [2, 3], "g": ["talk"]}, {"r": "tamer", "t": "Tell {brat} how rough you're trying to be tonight. Then ask her how she wants it.", "lv": [2, 3], "g": ["rough"]}, {"r": "tamer", "t": "Hold {brat}'s wrists over her head. Kiss her till she says please.", "lv": [2, 3], "g": ["tied", "beg"]}, {"r": "brat", "t": "Thank {tamer} for coming all this way. Show him, don't tell him.", "lv": [2, 3], "g": ["oral"]}, {"r": "brat", "t": "Tell {tamer} what he did right on that last card. Then thank him for it.", "lv": [2, 3], "g": ["praise"]}, {"t": "Cover {you}'s eyes. For two minutes your hands go wherever you want. No peeking.", "lv": [2, 3], "g": ["control"]}, {"t": "Get {you} undressed. No hands.", "lv": [2]}, {"t": "Shower together. {you} washes you. Slow, and they don't skip nothing.", "lv": [2, 3]}, {"r": "tamer", "t": "Grab {brat}'s hair, easy. Tell her she been a good girl.", "lv": [2, 3], "g": ["hair", "praise"]}, {"r": "brat", "t": "Get on your knees and look up at {tamer}. Ask him what he wants.", "lv": [2, 3], "g": ["control"]}, {"t": "Oil {you} up, head to toe. See where it goes.", "lv": [2]}, {"r": "tamer", "t": "Tell {brat} everything you're about to do to her, in order. Then do it. Every detail.", "lv": [3], "g": ["talk", "control"]}, {"r": "tamer", "t": "Hold {brat} down. She don't get it till she asks nicely. Twice.", "lv": [3], "g": ["tied", "denial", "beg"]}, {"r": "tamer", "t": "Spank {brat} wherever, however many. Check on her every five.", "lv": [3], "g": ["spank"]}, {"r": "tamer", "t": "Rough, then slow. You decide when it switches. Don't tell her.", "lv": [3], "g": ["rough"]}, {"r": "tamer", "t": "Go down on {brat}. Don't stop till she tells you it's perfect.", "lv": [3], "g": ["oral"]}, {"r": "brat", "t": "{tamer} been taking care of you. Thank him. Take your time.", "lv": [3], "g": ["oral"]}, {"r": "brat", "t": "Tell {tamer} exactly what you want. Then let him take over.", "lv": [3], "g": ["control", "talk"]}, {"r": "brat", "t": "Get smart with {tamer} on purpose. Then take what's coming.", "lv": [3], "g": ["brat"]}, {"t": "Take {you} right to the edge. Make them beg before you let them finish.", "lv": [3], "g": ["denial", "beg"]}, {"t": "In front of the mirror. Nobody looks away.", "lv": [3]}, {"t": "That toy from the phone calls? {you} is holding it tonight.", "lv": [3], "g": ["toys"]}, {"t": "Leave a mark on {you} somewhere only they'll see.", "lv": [3], "g": ["rough"]}, {"t": "That card you kept skipping on the phone? Do it now.", "lv": [3]}, {"t": "After. Hold {you} and tell them three things you loved about tonight.", "lv": [2, 3], "g": ["praise"]}];
+CARDS.irl = [{"t": "Put a song on and dance with {you}. Right where you're standing.", "lv": [0, 1]}, {"t": "Look at {you} for one full minute. No talking, no laughing.", "lv": [0, 1]}, {"t": "Say the thing you always say to {you} on the phone. Face to face this time.", "lv": [0, 1]}, {"t": "Tell {you} what you missed most. Don't say everything.", "lv": [0, 1]}, {"t": "Rub {you}'s feet or shoulders for five minutes. {you} picks.", "lv": [0]}, {"t": "Feed {you} the first bite.", "lv": [0]}, {"t": "Lay up on {you} for two songs. That's the whole card.", "lv": [0, 1]}, {"t": "Phones down for the next three cards. First one to pick theirs up owes a kiss wherever the other one says.", "lv": [0, 1]}, {"t": "Kiss {you} like you been waiting months. Because you have.", "lv": [1, 2]}, {"t": "Tell {you} what you wanted to do the second you saw them. In their ear.", "lv": [1, 2], "g": ["talk"]}, {"t": "Undo one thing on {you}. Just one.", "lv": [1]}, {"t": "Kiss {you}'s neck for a minute. No touching back.", "lv": [1, 2]}, {"r": "tamer", "t": "Pull {brat} on your lap. Tell her how long you been waiting on this.", "lv": [1, 2]}, {"r": "brat", "t": "Get on {tamer}'s lap. Tell him what you been thinking about at night.", "lv": [1, 2], "g": ["talk"]}, {"t": "Show {you} every spot you missed. Touch it, then say it.", "lv": [1]}, {"t": "Ask {you} for one thing before the 12th. Then make it happen.", "lv": [1]}, {"r": "tamer", "t": "Tell {brat} the one thing about her you kept thinking about while you were gone.", "lv": [1]}, {"r": "tamer", "t": "Take {brat}'s clothes off yourself. Tell her what you're doing to every spot as it comes off.", "lv": [2, 3], "g": ["talk"]}, {"r": "tamer", "t": "Tell {brat} how rough you're trying to be tonight. Then ask her how she wants it.", "lv": [2, 3], "g": ["rough"]}, {"r": "tamer", "t": "Hold {brat}'s wrists over her head. Kiss her till she says please.", "lv": [2, 3], "g": ["tied", "beg"]}, {"r": "brat", "t": "Thank {tamer} for coming all this way. Show him, don't tell him.", "lv": [2, 3], "g": ["oral"]}, {"r": "brat", "t": "Tell {tamer} what he did right on that last card. Then thank him for it.", "lv": [2, 3], "g": ["praise"]}, {"t": "Cover {you}'s eyes. For two minutes your hands go wherever you want. No peeking.", "lv": [2, 3], "g": ["control"]}, {"t": "Get {you} undressed. No hands.", "lv": [2]}, {"t": "Shower together. {you} washes you. Slow, and they don't skip nothing.", "lv": [2, 3]}, {"r": "tamer", "t": "Grab {brat}'s hair, easy. Tell her she been a good girl.", "lv": [2, 3], "g": ["hair", "praise"]}, {"r": "brat", "t": "Get on your knees and look up at {tamer}. Ask him what he wants.", "lv": [2, 3], "g": ["control"]}, {"t": "Oil {you} up, head to toe. See where it goes.", "lv": [2]}, {"r": "tamer", "t": "Tell {brat} everything you're about to do to her, in order. Then do it. Every detail.", "lv": [3], "g": ["talk", "control"]}, {"r": "tamer", "t": "Hold {brat} down. She don't get it till she asks nicely. Twice.", "lv": [3], "g": ["tied", "denial", "beg"]}, {"r": "tamer", "t": "Spank {brat} wherever, however many. Check on her every five.", "lv": [3], "g": ["spank"]}, {"r": "tamer", "t": "Rough, then slow. You decide when it switches. Don't tell her.", "lv": [3], "g": ["rough"]}, {"r": "tamer", "t": "Go down on {brat}. Don't stop till she tells you it's perfect.", "lv": [3], "g": ["oral"]}, {"r": "brat", "t": "{tamer} been taking care of you. Thank him. Take your time.", "lv": [3], "g": ["oral"]}, {"r": "brat", "t": "Tell {tamer} exactly what you want. Then let him take over.", "lv": [3], "g": ["control", "talk"]}, {"r": "brat", "t": "Get smart with {tamer} on purpose. See what he does about it.", "lv": [3], "g": ["brat"]}, {"t": "Take {you} right to the edge. Make them beg before you let them finish.", "lv": [3], "g": ["denial", "beg"]}, {"t": "In front of the mirror. Nobody looks away.", "lv": [3]}, {"t": "That toy from the phone calls? {you} is holding it tonight.", "lv": [3], "g": ["toys"]}, {"t": "Leave a mark on {you} somewhere only they'll see.", "lv": [3], "g": ["rough"]}, {"t": "That card you kept skipping on the phone? Do it now.", "lv": [3]}, {"t": "After. Hold {you} and tell them three things you loved about tonight.", "lv": [2, 3], "g": ["praise"]}];
 /* More cards (added with the content refresh). Appended so existing card ids never change. */
 CARDS.know.push(...[{"t": "What's something you're lowkey really good at?"}, {"t": "What's the best advice anybody ever gave you?"}, {"t": "What's the most you ever laughed in your life?"}, {"t": "What's your go-to order at a restaurant?"}, {"t": "What would your dream job be if money didn't matter?"}, {"t": "What's one thing on your bucket list?"}, {"t": "What's a skill you wish you learned sooner?"}, {"t": "What's your comfort show?"}, {"t": "Who do you call first when something good happens?"}, {"t": "What smell takes you right back home?"}, {"t": "What's the hardest thing you ever did?"}, {"t": "Morning person or night owl, for real?"}, {"t": "What's your favorite way to spend a Friday night now?"}, {"t": "What's a small thing that ruins your whole day?"}, {"t": "What's your most used emoji with me?"}, {"t": "What would you do with a free hour every day?"}, {"t": "What's something you want to pass down to your kids?"}, {"t": "What city would you live in if you could pick anywhere?"}, {"t": "What's your favorite thing to cook?"}, {"t": "What's the best gift you ever got?"}]);
 CARDS.sweet.push(...[{"t": "Tell {you} one thing about them that makes you proud to be theirs."}, {"t": "Tell {you} what you'd do on your first morning back together."}, {"t": "Tell {you} the first thing you noticed about them, and the thing you noticed later that made you stay."}, {"t": "Tell {you} one thing you've learned from them."}, {"t": "Read {you} a text they sent you that you saved."}, {"t": "Tell {you} how they make your hard days easier."}, {"t": "Tell {you} what you'd write on a card if it was their birthday today."}, {"t": "Tell {you} three words that describe how they make you feel."}, {"t": "Tell {you} a dream you have for the two of you, ten years out."}, {"t": "Tell {you} what you'd never want them to stop doing."}, {"t": "Tell {you} what goes through your head when their name pops up on your phone."}, {"t": "Tell {you} what you love about their laugh."}, {"t": "Tell {you} the smallest thing they ever did that meant the most."}, {"t": "Tell {you} a promise you're making them tonight."}, {"t": "Tell {you} the moment you knew this time was different."}, {"t": "Tell {you} one thing you'd plan for them if you had a whole day."}, {"t": "Tell {you} what you'd want them to know if they ever doubted you."}, {"t": "Tell {you} which part of your day feels empty without them."}]);
 CARDS.flirty.push(...[{"t": "Tell {you} the last outfit of yours you think they'd love."}, {"t": "Tell {you} where you want their hands right now."}, {"t": "Tell {you} what you'd whisper in their ear at a party."}, {"t": "Describe {you}'s lips. Take your time."}, {"t": "Tell {you} what you'd do if you were laying next to them right now."}, {"t": "Tell {you} which pic of them you go back to."}, {"t": "Tell {you} the moment last time together you wanted to drag them to the bedroom."}, {"t": "Tell {you} the most attractive thing about them that isn't physical."}, {"t": "Tell {you} what you'd wear if you knew they were coming over."}, {"t": "Tell {you} what you want to do the second you see them next."}, {"t": "Tell {you} the one thing about them you can't resist."}, {"t": "Tell {you} what you miss about their smell."}, {"t": "Say “goodnight” to {you} the way you'd say it in bed."}, {"t": "Tell {you} how you'd kiss them hello at the airport."}, {"t": "Send {you} a flirty text you'd send if you just met them."}, {"t": "Tell {you} what you'd let them get away with tonight."}, {"t": "Tell {you} your favorite thing to do with your hands when you're with them."}]);
 CARDS.date.push(...[{"t": "Show {you} your camera roll from this week. Explain everything."}, {"t": "Cook the same dinner as {you} on video."}, {"t": "Make a list with {you} of the next five places you want to eat together."}, {"t": "Look at houses for sale with {you} in a city you'd move to."}, {"t": "Do a face mask with {you} on video."}, {"t": "Plan your dream wedding with {you} in five minutes."}, {"t": "Watch the sunset with {you} on video, wherever you are."}, {"t": "Watch the same video as {you} and roast it together."}, {"t": "Have a dance party with {you}. Three songs."}, {"t": "Write {you} a bucket list of ten things to do together."}, {"t": "Look through old pictures with {you} and tell the stories."}, {"t": "Play a game on your phones with {you}. Loser owes the winner a favor."}]);
-CARDS.dark.push(...[{"t": "Tell {you} where you want to be kissed tonight, and how slow.", "g": ["talk"]}, {"t": "Tell {you} about the night together you replay the most. Every detail.", "g": ["talk"]}, {"t": "Tell {you} what you'd do to them with just your mouth.", "g": ["oral", "talk"]}, {"t": "Tell {you} what you'd do if they were tied to your bed.", "g": ["tied", "talk"]}, {"t": "Tell {you} exactly what you want to hear, and make them say it.", "g": ["talk"]}, {"t": "Take one thing off. Tell {you} what it was.", "g": ["self"]}, {"t": "Tell {you} how you'd tease them for an hour without letting them finish.", "g": ["denial", "talk"]}, {"t": "Tell {you} what you want them to call you tonight.", "g": ["names"]}, {"t": "Tell {you} what you'd do with a blindfold and ten minutes.", "g": ["control", "talk"]}, {"t": "Make {you} say please before you tell them your next move.", "g": ["beg"]}, {"t": "Tell {you} three things they did last time that you want again.", "g": ["talk"]}, {"t": "Describe how you'd wake {you} up. Start with where your hands go.", "g": ["talk"]}, {"t": "Tell {you} what you want them to do while you watch.", "g": ["self", "talk"]}, {"t": "Tell {you} how you'd pin them against a wall.", "g": ["rough", "talk"]}, {"t": "Tell {you} what toy you'd bring, and what you'd do with it.", "g": ["toys", "talk"]}, {"t": "Show {you} on camera where you want their mouth.", "g": ["photos"]}, {"t": "Tell {you} how hard you want it, on a scale of 1 to 10, and why.", "g": ["rough", "talk"]}, {"t": "Praise {you} for one full minute. Be specific and filthy.", "g": ["praise", "talk"]}, {"t": "Tell {you} what you want to hear them moan.", "g": ["talk"]}, {"t": "Tell {you} where you'd take them in public if you knew you wouldn't get caught.", "g": ["fantasy"]}, {"t": "Tell {you} exactly how you'd go down on them.", "g": ["oral", "talk"]}, {"t": "Tell {you} what your fantasy looks like, start to finish.", "g": ["fantasy"]}, {"t": "Tell {you} one thing that's off limits for them until you say so.", "g": ["control"]}, {"t": "Touch yourself for one minute while {you} listens. Don't hold back the sound.", "g": ["self"]}]);
+CARDS.dark.push(...[{"t": "Tell {you} where you want to be kissed tonight, and how slow.", "g": ["talk"]}, {"t": "Tell {you} about the night together you replay the most. Every detail.", "g": ["talk"]}, {"t": "Tell {you} what you'd do to them with just your mouth.", "g": ["oral", "talk"]}, {"t": "Tell {you} what you'd do if they were tied to your bed.", "g": ["tied", "talk"]}, {"t": "Tell {you} exactly what you want to hear, and make them say it.", "g": ["talk"]}, {"t": "Take one thing off. Tell {you} what it was.", "g": ["self"]}, {"t": "Tell {you} how you'd tease them for an hour without letting them finish.", "g": ["denial", "talk"]}, {"t": "Tell {you} what you want them to call you tonight.", "g": ["names"]}, {"t": "Tell {you} what you'd do with a blindfold and ten minutes.", "g": ["control", "talk"]}, {"t": "Make {you} say please before you tell them your next move.", "g": ["beg"]}, {"t": "Tell {you} three things they did last time that you want again.", "g": ["talk"]}, {"t": "Describe how you'd wake {you} up. Start with where your hands go.", "g": ["talk"]}, {"t": "Tell {you} what you want them to do while you watch.", "g": ["self", "talk"]}, {"t": "Tell {you} how you'd pin them against a wall.", "g": ["rough", "talk"]}, {"t": "Tell {you} what toy you'd bring, and what you'd do with it.", "g": ["toys", "talk"]}, {"t": "Show {you} on camera where you want their mouth.", "g": ["photos"]}, {"t": "Tell {you} how hard you want it, on a scale of 1 to 10, and why.", "g": ["rough", "talk"]}, {"t": "Praise {you} for a full minute. Specific and filthy.", "g": ["praise", "talk"]}, {"t": "Tell {you} what you want to hear them moan.", "g": ["talk"]}, {"t": "Tell {you} where you'd take them in public if you knew you wouldn't get caught.", "g": ["fantasy"]}, {"t": "Tell {you} exactly how you'd go down on them.", "g": ["oral", "talk"]}, {"t": "Tell {you} what your fantasy looks like, start to finish.", "g": ["fantasy"]}, {"t": "Tell {you} one thing that's off limits for them until you say so.", "g": ["control"]}, {"t": "Touch yourself for one minute while {you} listens. Don't hold back the sound.", "g": ["self"]}]);
 CARDS.music.push(...[{"a": "ask", "t": "What's a song that reminds you of when we first met?"}, {"t": "Play {you} a song from the year you two first met."}, {"a": "ask", "t": "What song would you walk down the aisle to?"}, {"t": "Play {you} a song that sounds like how you feel about them."}, {"a": "ask", "t": "What's your favorite song to make love to?"}, {"t": "Play {you} the song you'd want playing the first night back together."}, {"a": "ask", "t": "What's a song you'd dedicate to me?"}, {"t": "Play {you} a throwback you both know every word to. Sing it."}, {"a": "ask", "t": "What artist would you want to see live with me?"}, {"t": "Make {you} guess a song from a hum. Five seconds."}, {"a": "ask", "t": "What song gets you in the mood the fastest?"}, {"t": "Play {you} the song that would be playing if this was a movie scene."}]);
 CARDS.wild.push(...[{"t": "Swap phone wallpapers with {you} for a week."}, {"t": "Write {you} a love note and hide it somewhere they'll find it next visit."}, {"t": "Let {you} pick what you eat tomorrow."}, {"t": "Book something for your next visit tonight: dinner, a show, anything."}, {"t": "Mail {you} something that smells like you."}, {"t": "Let {you} pick what you watch tonight."}, {"t": "Give {you} a compliment in front of somebody else this week."}, {"t": "Set a reminder to tell {you} you love them at a random time tomorrow."}, {"t": "The next card, {you} decides if you did it good enough. If not, do it again."}, {"t": "Plan a surprise for {you} this month. Don't tell them what."}]);
 CARDS.deep.push(...[{"t": "What's something you're still healing from?"}, {"t": "What does peace look like for you right now?"}, {"t": "What's a fear you have about us that you've never said?"}, {"t": "What do you need from me when you're stressed?"}, {"t": "What part of your past do you want me to understand better?"}, {"t": "What does forgiveness mean to you?"}, {"t": "How do you want us to handle it when one of us is jealous?"}, {"t": "What does faith look like in your everyday life?"}, {"t": "What would make you feel more secure with me?"}, {"t": "What do you want to be remembered for?"}, {"t": "What's something hard you went through that made you stronger?"}, {"t": "When do you feel most understood by me?"}, {"t": "What's one boundary you want me to always respect?"}, {"t": "How do you want us to celebrate our wins?"}, {"t": "What's something you want to get better at for us?"}, {"t": "What does a healthy argument look like to you?"}, {"t": "What's a sacrifice you'd make for us?"}, {"t": "What's something you need to hear more often?"}, {"t": "How do you want to grow together over the next year?"}, {"t": "What did your parents' relationship teach you about love?"}]);
 CARDS.yesno.push(...[{"t": "You think about our last night together more than you let on?", "r": "brat", "lvl": 1, "g": []}, {"t": "Do you like it when I send you something sexy out of nowhere?", "r": "brat", "lvl": 1, "g": ["photos"]}, {"t": "You like it when I kiss your neck first?", "r": "brat", "lvl": 1, "g": []}, {"t": "Do you miss my body or my voice more right now?", "r": "brat", "lvl": 1, "g": []}, {"t": "Would you let me pick what you wear next time?", "r": "brat", "lvl": 2, "g": []}, {"t": "You like it when I tell you I'm thinking about you in that way?", "r": "brat", "lvl": 2, "g": ["talk"]}, {"t": "Would you want me on top the whole night?", "r": "brat", "lvl": 2, "g": []}, {"t": "You like it when I'm quiet and just watch you?", "r": "brat", "lvl": 2, "g": []}, {"t": "Do you want me to tease you more before I give it to you?", "r": "brat", "lvl": 2, "g": ["denial"]}, {"t": "You like it when I talk dirty or when I just moan?", "r": "brat", "lvl": 2, "g": ["talk"]}, {"t": "Would you let me use a toy on you while you watch?", "r": "brat", "lvl": 3, "g": ["toys"]}, {"t": "Would you want me to beg for it?", "r": "brat", "lvl": 3, "g": ["beg"]}, {"t": "You like it when I call you daddy?", "r": "brat", "lvl": 3, "g": ["names"]}, {"t": "Would you want me to send you a video tonight?", "r": "brat", "lvl": 3, "g": ["photos"]}, {"t": "Do you want me to tell you every single thing I want, right now?", "r": "brat", "lvl": 3, "g": ["talk"]}]);
-CARDS.jyesno.push(...[{"t": "You smile when you see my name pop up?", "r": "tamer", "lvl": 1, "g": []}, {"t": "You like when I check on you during the day?", "r": "tamer", "lvl": 1, "g": []}, {"t": "Do you miss falling asleep next to me?", "r": "tamer", "lvl": 1, "g": []}, {"t": "Would you let me plan our whole next visit?", "r": "tamer", "lvl": 2, "g": []}, {"t": "You like it when I tell you you're mine?", "r": "tamer", "lvl": 2, "g": ["talk"]}, {"t": "Do you want me to call you something special in bed?", "r": "tamer", "lvl": 2, "g": ["names"]}, {"t": "You like when I make you wait for a text back?", "r": "tamer", "lvl": 2, "g": ["denial"]}, {"t": "Would you send me a pic right now if I asked nicely?", "r": "tamer", "lvl": 2, "g": ["photos"]}, {"t": "What if I told you exactly how to touch yourself tonight?", "r": "tamer", "lvl": 3, "g": ["self", "control"]}, {"t": "Would you let me hold you down?", "r": "tamer", "lvl": 3, "g": ["tied"]}, {"t": "You want me to make you beg?", "r": "tamer", "lvl": 3, "g": ["beg"]}, {"t": "Would you let me spank you for every smart remark tonight?", "r": "tamer", "lvl": 3, "g": ["spank", "brat"]}]);
-CARDS.yessir.push(...[{"t": "Do you like it when I check with you before I make plans?", "r": "brat", "lvl": 1, "g": []}, {"t": "What's one thing I could do that would make you feel respected?", "r": "brat", "lvl": 1, "g": []}, {"t": "You like it when I say “yes sir” and mean it?", "r": "brat", "lvl": 2, "g": []}, {"t": "What would you want me to wear when you're in charge?", "r": "brat", "lvl": 2, "g": []}, {"t": "Would you want to set a rule for me this week?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "Should there be a penalty when I get smart on purpose?", "r": "brat", "lvl": 2, "g": ["brat"]}, {"t": "What would you do if I said no just to see what happens?", "r": "brat", "lvl": 3, "g": ["brat"]}, {"t": "Would you want me on my knees when I say it?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "Do you want to decide how I'm dressed when we see each other next?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "What's my punishment if I don't listen tonight?", "r": "brat", "lvl": 3, "g": ["brat", "control"]}]);
-CARDS.brat.push(...[{"r": "brat", "t": "The next thing {tamer} asks you for, say no. Make him convince you.", "g": []}, {"r": "brat", "t": "Next time {tamer} tells you to do something, ask him “or what?”", "g": []}, {"r": "brat", "t": "Next time {tamer} says something sweet, act unimpressed. See what he does.", "g": []}, {"r": "brat", "t": "Next time {tamer} tells you to do something, act like you didn't hear him. Make him say it again.", "g": []}, {"r": "brat", "t": "Hang up on {tamer}. Call back in 30 seconds acting like nothing happened.", "g": []}, {"r": "brat", "t": "Send {tamer} a pic and tell him he's not allowed to have it yet.", "g": ["photos"]}, {"r": "tamer", "t": "{brat} gets one warning tonight. Let her know when she's used it.", "g": ["control"]}, {"r": "tamer", "t": "Make {brat} thank you properly for the last card.", "g": []}, {"r": "tamer", "t": "Give {brat} a countdown from 5. If she's not behaving by 1, she gets a consequence.", "g": []}, {"r": "tamer", "t": "Tell {brat} what she did right tonight, and what she's gonna answer for.", "g": []}, {"r": "tamer", "t": "{brat} has to ask permission before she says anything for the next two cards.", "g": ["control"]}, {"r": "tamer", "t": "Pick {brat}'s outfit for your next call. She doesn't get a say.", "g": ["control"]}]);
+CARDS.jyesno.push(...[{"t": "You smile when you see my name pop up?", "r": "tamer", "lvl": 1, "g": []}, {"t": "You like when I check on you during the day?", "r": "tamer", "lvl": 1, "g": []}, {"t": "Do you miss falling asleep next to me?", "r": "tamer", "lvl": 1, "g": []}, {"t": "Would you let me plan our whole next visit?", "r": "tamer", "lvl": 2, "g": []}, {"t": "You like it when I tell you you're mine?", "r": "tamer", "lvl": 2, "g": ["talk"]}, {"t": "Do you want me to call you something special in bed?", "r": "tamer", "lvl": 2, "g": ["names"]}, {"t": "You like when I make you wait for a text back?", "r": "tamer", "lvl": 2, "g": ["denial"]}, {"t": "Would you send me a pic right now if I asked nicely?", "r": "tamer", "lvl": 2, "g": ["photos"]}, {"t": "What if I told you exactly how to touch yourself tonight?", "r": "tamer", "lvl": 3, "g": ["self", "control"]}, {"t": "Would you let me hold you down?", "r": "tamer", "lvl": 3, "g": ["tied"]}, {"t": "You want me to make you beg?", "r": "tamer", "lvl": 3, "g": ["beg"]}, {"t": "If you get smart with me tonight, can I spank you for it?", "r": "tamer", "lvl": 3, "g": ["spank", "brat"]}]);
+CARDS.yessir.push(...[{"t": "Do you like it when I check with you before I make plans?", "r": "brat", "lvl": 1, "g": []}, {"t": "What's one thing I could do that would make you feel respected?", "r": "brat", "lvl": 1, "g": []}, {"t": "You like it when I say “yes sir” and mean it?", "r": "brat", "lvl": 2, "g": []}, {"t": "What would you want me to wear when you're in charge?", "r": "brat", "lvl": 2, "g": []}, {"t": "Would you want to set a rule for me this week?", "r": "brat", "lvl": 2, "g": ["control"]}, {"t": "What should happen when I get smart with you on purpose?", "r": "brat", "lvl": 2, "g": ["brat"]}, {"t": "What would you do if I said no just to see what happens?", "r": "brat", "lvl": 3, "g": ["brat"]}, {"t": "Would you want me on my knees when I say it?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "Do you want to decide how I'm dressed when we see each other next?", "r": "brat", "lvl": 3, "g": ["control"]}, {"t": "What happens if I don't listen tonight?", "r": "brat", "lvl": 3, "g": ["brat", "control"]}]);
+CARDS.brat.push(...[{"r": "brat", "t": "The next thing {tamer} asks for, act like you don't want to. Make him work for it.", "g": []}, {"r": "brat", "t": "Next time {tamer} tells you to do something, ask him “and if I don't?”", "g": []}, {"r": "brat", "t": "Next time {tamer} says something sweet, act unimpressed. See what he does.", "g": []}, {"r": "brat", "t": "Next time {tamer} tells you to do something, act like you didn't hear him. Make him say it again.", "g": []}, {"r": "brat", "t": "Hang up on {tamer}. Call back in 30 seconds acting like nothing happened.", "g": []}, {"r": "brat", "t": "Send {tamer} a pic and tell him he's not allowed to have it yet.", "g": ["photos"]}, {"r": "tamer", "t": "{brat} gets one warning tonight. Let her know when she's used it.", "g": ["control"]}, {"r": "tamer", "t": "Make {brat} thank you properly for the last card.", "g": []}, {"r": "tamer", "t": "Count {brat} down from 5 next time she stalls. See if she makes it.", "g": []}, {"r": "tamer", "t": "Tell {brat} one thing she did right tonight, and one thing she owes you for.", "g": []}, {"r": "tamer", "t": "{brat} has to say your name before she talks, for the next two cards.", "g": ["control"]}, {"r": "tamer", "t": "Pick {brat}'s outfit for your next call. She don't get a say.", "g": ["control"]}]);
 /* Closeness, romance and aftercare (content refresh 2). Appended so card ids never change. */
 CARDS.dark.push(...[{"t": "Slow it down. Tell {you} three things you loved about tonight.", "g": ["praise"]}, {"t": "Ask {you} what they need right now. Water, quiet, talking, or just you."}, {"t": "Breathe together for one minute. Nobody says anything."}, {"t": "Tell {you} they did good tonight. Mean it.", "g": ["praise"]}, {"t": "Ask {you} how that was for them. Really."}, {"t": "Tell {you} what you want to do next time. Slow this time."}, {"t": "After all that, tell {you} you love them. Just like that."}]);
 CARDS.sweet.push(...[{"t": "Tell {you} how you'd plan a whole romantic day for them, start to finish."}, {"t": "Tell {you} the last time you felt really taken care of by them."}, {"t": "Tell {you} what you'd whisper to them if they were falling asleep on your chest."}, {"t": "Tell {you} what being loved by them feels like. Take your time."}, {"t": "Tell {you} one way you want to be held next time."}]);
@@ -767,24 +767,31 @@ const MISSIONS = [
 /* Boundary topics. A card tagged with a topic only appears when BOTH of you said Yes or Maybe to it. */
 /* Boundaries, grouped. The first eight keys are the originals (talk, fantasy, self, control, photos, brat, rough, toys) and keep their answers. */
 const TOPIC_GROUPS = [
+  {title:"Close", items:[
+    ["slow","Slow","Taking your time, no rushing"],
+    ["eyes","Eye contact","Looking at each other the whole time"],
+    ["after","Being taken care of after","Held, checked on, talked to"]]},
   {title:"Talk", items:[
     ["talk","Explicit talk","Saying exactly what you want, out loud"],
     ["fantasy","Sharing fantasies","Things you've imagined but never said"],
     ["praise","Praise","Good girl, good boy, being told you did good"],
     ["names","Name-calling","Dirty names in the moment"],
     ["photos","Sending photos","Pictures they keep on their phone"],
-    ["voice","Voice notes","Something recorded that they can play back"]]},
+    ["voice","Voice notes","Something recorded that they can play back"],
+    ["watch","Watching each other","On video, while you both get into it"]]},
   {title:"Power", items:[
     ["control","Giving and following instructions","One leads, one follows"],
     ["brat","Brat & tamer play","One pushes, one tames"],
     ["beg","Begging and asking permission","Not doing anything until you're told"],
-    ["denial","Edging and waiting","Stopping right before, being made to wait"]]},
+    ["denial","Edging and waiting","Stopping right before, being made to wait"],
+    ["role","Role play","Being somebody else for a night"]]},
   {title:"Rough play", items:[
     ["rough","Rough play in general","Being a little rough with each other"],
     ["spank","Spanking","Hands, giving or getting"],
     ["whip","Whips and floggers",""],
     ["hair","Hair pulling",""],
     ["tied","Being tied up or held down",""],
+    ["choke","Hand on the throat","Gentle"],
     ["spit","Spit",""]]},
   {title:"Toys and touch", items:[
     ["toys","Toys","Using toys together"],
@@ -803,10 +810,10 @@ const TAG_EXTRA = {"yesno-17":["hair"],"yesno-18":["hair"],"yesno-19":["spank"],
   "jyesno-13":["denial"],"jyesno-15":["tied"],"jyesno-16":["beg"],"jyesno-17":["praise"],"yessir-8":["beg"],"yessir-13":["beg"],"yessir-14":["beg"]};
 /* The night warms up on its own: soft first, spicier as the cards add up. */
 const HEAT = [
-  {name:"Slow Jams",        sub:"Getting close",          w:{music:30,know:25,sweet:25,date:20}},
-  {name:"Catching Feelings",sub:"Flirting starts",        w:{know:8,sweet:12,date:8,wild:6,deep:14,flirty:20,yesno:10,jyesno:10,yessir:12}},
-  {name:"Late Night",       sub:"Turning it up",          w:{deep:6,flirty:22,dark:22,yesno:14,jyesno:14,yessir:10,brat:10,wild:2}},
-  {name:"No Skips",         sub:"Grown and spicy",        w:{flirty:10,dark:40,yesno:14,jyesno:14,yessir:10,brat:14,wild:2}}
+  {name:"Slow Jams",        sub:"Easing in",          w:{music:30,know:25,sweet:25,date:20}},
+  {name:"Catching Feelings",sub:"Flirting",        w:{know:8,sweet:12,date:8,wild:6,deep:14,flirty:20,yesno:10,jyesno:10,yessir:12}},
+  {name:"Late Night",       sub:"Getting warm",          w:{deep:6,flirty:22,dark:22,yesno:14,jyesno:14,yessir:10,brat:10,wild:2}},
+  {name:"No Skips",         sub:"All the way",        w:{flirty:10,dark:40,yesno:14,jyesno:14,yessir:10,brat:14,wild:2}}
 ];
 const DEFAULTS = {
   settings:{names:{a:"Her",b:"Him"}, custom:[], banned:[], brat:"a", safeword:"", paused:["brat"], pace:[3,3,3], irl:{from:"2026-12-08", to:"2026-12-12", on:true}},
@@ -1180,7 +1187,7 @@ function pickCard(n, excludeId, drawer, sameDeck){
 }
 async function draw(forWho){
   if(room){ await pull(); const c=S.live.card;
-    if(nightN()>0 && c && !c.done && S.live.by!==me){ toast(nm(S.live.by)+" already drew. Listen up."); render(); return; }
+    if(nightN()>0 && c && !c.done && S.live.by!==me){ toast(nm(S.live.by)+" already drew."); render(); return; }
     if(nightN()>0 && c && c.done && other(S.live.by)!==me){ toast("It's "+nm(other(S.live.by))+"'s turn."); render(); return; } }
   drawNow(forWho);
 }
@@ -1237,7 +1244,7 @@ function keepCard(){
 function setMode(m){ S.live = Object.assign({}, S.live, {mode:m}); save("live"); render(); }
 function modePicker(){
   const cur=S.live.mode==="text"?"text":"voice";
-  return $("div",{class:"connect"},$("span",{class:"eyebrow",text:"How are we connected tonight?"}),
+  return $("div",{class:"connect"},$("span",{class:"eyebrow",text:"How we talking tonight?"}),
     $("div",{class:"seg wide",role:"group","aria-label":"How you're connected"}, Object.entries(CONNECT).map(([k,l])=>
       $("button",{"aria-pressed":String(cur===k),onclick:()=>setMode(k),text:l}))));
 }
@@ -1284,7 +1291,7 @@ function heatMeter(){
   const segs=$("div",{class:"heat","aria-hidden":"true"}, HEAT.map((_,i)=>$("i",{class:i<=idx&&n>0?"lit":""})));
   return $("div",{class:"heatwrap"},
     $("div",{class:"row",style:"justify-content:space-between"},$("span",{class:"eyebrow",text:"Tonight's heat"}),$("span",{style:"font-size:13px;color:var(--rose)",text:cooled()?"Cooled down":n?h.name:"Starts soft"})),
-    cooled() ? $("div",{class:"cool"},$("span",{text:"Safeword used. Only sweet cards for the rest of tonight."}),$("button",{class:"btn small ghost",onclick:reheat,text:"We're good, turn it back up"})) : segs);
+    cooled() ? $("div",{class:"cool"},$("span",{text:"Safeword's out. Just sweet stuff the rest of the night."}),$("button",{class:"btn small ghost",onclick:reheat,text:"We're good, turn it back up"})) : segs);
 }
 const openGroups = new Set();
 /* A section that folds closed, so long pages stay short. Its first heading becomes the tap target. */
@@ -1306,7 +1313,7 @@ function setAnswer(key, v){
   const b=JSON.parse(JSON.stringify(S.boundaries||{a:{},b:{},custom:[]}));
   b[me]=Object.assign({},b[me]||{},{[key]:v}); S.boundaries=b; save("boundaries"); render();
 }
-const ANS = {yes:"Yes", maybe:"Maybe", no:"No", love:"Love it"};
+const ANS = {yes:"Yes", maybe:"Maybe", no:"Nah", love:"Love it"};
 /* Answers stay private until you've BOTH finished. Then they're revealed to both of you at the same time. */
 function bDone(k){ return !!(((S.boundaries||{})[k]||{})._done); }
 function revealed(){ return bDone("a") && bDone("b"); }
@@ -1318,7 +1325,7 @@ function checkBoundsReveal(){
   showMoment("👀","The reveal","You both finished",`Go to Boundaries to see where you and ${nm(other(me))} line up.`,4500);
 }
 function answerRow(key, label, sub, opts){
-  opts = opts || [["yes","Yes"],["maybe","Maybe"],["no","No"]];
+  opts = opts || [["yes","Yes"],["maybe","Maybe"],["no","Nah"]];
   const cur=answer(me,key), show=revealed(), theirs=show?answer(other(me),key):"";
   const dotTitle = nm(other(me))+": "+(theirs ? ANS[theirs] : "not answered");
   const seg=$("div",{class:"seg tight",role:"group","aria-label":label}, opts.map(([v,t])=>$("button",{class:"seg-"+(v==="love"?"yes":v),"aria-pressed":String(cur===v),onclick:()=>setAnswer(key,v),text:t})));
@@ -1330,7 +1337,7 @@ function answerRow(key, label, sub, opts){
 }
 /* On the tamer's phone, brat play is never named outright: it's "a little attitude", asked as easy lead-in questions. */
 const isTamer = () => !!me && me!==bratKey();
-const SOFT_BRAT = ["A little attitude","When she pushes your buttons on purpose"];
+const SOFT_BRAT = ["A little attitude","When she gives you a hard time"];
 function topicLabel(k, n, sub){ return (k==="brat" && isTamer()) ? SOFT_BRAT : [n, sub]; }
 const BRAT_EASE = ["brat:q1","brat:q2","brat:q3"];
 function settleBratEase(){
@@ -1360,9 +1367,9 @@ const DYN = [
   ["lead5","tamer","What should I call you when you take over?"],
   ["lead6","brat","What does it feel like for you when I take over?"],
   ["lead7","brat","What's one thing I do that makes you want to listen?"]]},
- {id:"push", e:"😏", t:"Pushing buttons", d:"The fun kind of trouble, and where it stops being fun.", q:[
+ {id:"push", e:"😏", t:"Playing around", d:"The fun kind of trouble, and where it stops being fun.", q:[
   ["push1","brat","What's your favorite way to get under my skin?"],
-  ["push2","brat","When you act up, what are you really hoping I do?"],
+  ["push2","brat","When you're giving me a hard time, what are you really hoping I do?"],
   ["push3","tamer","What's something I do that gets to you, in a good way?"],
   ["push4","tamer","When I'm testing you, how can you tell I'm playing and not for real?"],
   ["push5","both","What's the one thing that's off limits, even playing?"],
@@ -1374,25 +1381,28 @@ const DYN = [
   ["rule4","brat","Is there a rule you want that's just between us? Nobody else would ever know."],
   ["rule5","both","How long should a rule last? A night, a week, or until we change it?"],
   ["rule6","both","How do we change a rule if it's not working?"]]},
- {id:"cons", e:"⚖️", t:"Consequences", d:"So what happens next is never a guess.", q:[
-  ["cons1","tamer","When I break a rule, what happens?"],
-  ["cons2","tamer","Give me three things you'd do when I act up. I'll pick which ones are fair game."],
-  ["cons3","brat","What consequence would actually get to you, in a good way?"],
-  ["cons4","brat","Is there a consequence you'd never want, even playing?"],
-  ["cons5","both","Do consequences happen right away, or do we save them for later?"],
+ {id:"cons", e:"⚖️", t:"Making it up", d:"What happens when somebody slips. No guessing.", q:[
+  ["cons1","tamer","If I slip on a rule, then what?"],
+  ["cons2","tamer","Give me three ways I could make it up to you. I'll pick which ones are fair game."],
+  ["cons3","brat","What would you actually like doing to make it up to me?"],
+  ["cons4","brat","Anything you'd never want to do to make it up, even playing?"],
+  ["cons5","both","Do we settle up right away, or save it for later?"],
   ["cons6","both","What do we do if one of us isn't in the mood for it that night?"]]},
  {id:"praise", e:"💐", t:"Rewards and praise", d:"What earns it, and how you say thank you.", q:[
   ["prai1","tamer","What do you want to hear from me when you did something right?"],
-  ["prai2","tamer","How do you like to be thanked?"],
   ["prai3","brat","What makes you feel like you earned a “good girl”?"],
   ["prai4","brat","What's a reward you'd actually work for?"],
   ["prai5","tamer","How do you like me to thank you after a good night? Be specific."],
   ["prai6","both","What's one thing the other person does that deserves more credit?"]]},
+ {id:"us", e:"💕", t:"Us", d:"The soft part.", q:[
+  ["us1","both","What makes you feel the most wanted by me?"],
+  ["us2","both","When do you feel closest to me?"],
+  ["us3","both","What's something small I do that you'd miss?"]]},
  {id:"care", e:"🫶", t:"Check-ins and aftercare", d:"Taking care of each other during and after.", q:[
   ["care1","both","In the middle of it, how do you want me to check on you without killing the mood?"],
   ["care2","both","Besides the safeword, what's a quiet way to say “slow down”?"],
   ["care3","both","After things get intense, what do you need from me? Talking, holding, quiet, or something else?"],
-  ["care4","brat","How long after do you want me to stay on the phone?"],
+  ["care4","brat","How long after do you want me to stay on the phone, or close if we're together?"],
   ["care5","tamer","How do you want me to take care of you after you've been in charge?"],
   ["care6","both","The next day, how should we check in about how it went?"]]}
 ];
@@ -1424,10 +1434,10 @@ function viewDynamic(){
   const nav=(next,label)=>$("div",{class:"wnav"}, dynStep>0?$("button",{class:"btn ghost",onclick:()=>dynGo(dynStep-1),text:"Back"}):$("span",{}), $("button",{class:"btn primary",onclick:next,text:label}));
   const card=[];
   if(s.t==="intro") card.push($("div",{class:"chap-emoji",text:"🤝"}),$("h2",{class:"wq",style:"text-align:center",text:"Our dynamic"}),
-    $("p",{class:"wp",style:"text-align:center",text:`How ${roleOf(me)==="tamer"?"you lead":"he leads"}, the rules, what happens when somebody acts up, how you thank each other, and how you take care of each other after. Six short parts, in your own words.`}),
+    $("p",{class:"wp",style:"text-align:center",text:`How ${roleOf(me)==="tamer"?"you lead":"he leads"}, the rules, what happens when somebody slips, how you thank each other, the soft stuff, and how you take care of each other after. Seven short parts, in your own words.`}),
     $("p",{class:"wp muted",style:"text-align:center",text:"Your answers stay private until you've both finished. Then it all comes together as one agreement you can both read and change anytime."}),
-    nav(()=>dynGo(1),"Let's start"));
-  else if(s.t==="sec"){ const i=DYN.indexOf(s.sec); card.push($("div",{class:"chap"},$("div",{class:"eyebrow",text:`Part ${i+1} of ${DYN.length}`}),$("div",{class:"chap-emoji",text:s.sec.e}),$("h2",{class:"wq",style:"text-align:center",text:s.sec.t}),$("p",{class:"wp",style:"text-align:center",text:s.sec.d})),nav(()=>dynGo(dynStep+1),"Let's go")); }
+    nav(()=>dynGo(1),"Start"));
+  else if(s.t==="sec"){ const i=DYN.indexOf(s.sec); card.push($("div",{class:"chap"},$("div",{class:"eyebrow",text:`Part ${i+1} of ${DYN.length}`}),$("div",{class:"chap-emoji",text:s.sec.e}),$("h2",{class:"wq",style:"text-align:center",text:s.sec.t}),$("p",{class:"wp",style:"text-align:center",text:s.sec.d})),nav(()=>dynGo(dynStep+1),"Go")); }
   else if(s.t==="q" || s.t==="rq"){
     const key = s.t==="q" ? `${me}|${s.id}` : `${me}|rev|${s.id}`, cur=dGet(key);
     const ta=$("textarea",{id:"dynIn",rows:"4",maxlength:"600",placeholder:"In your own words…"}); ta.value = key in dynDraft ? dynDraft[key] : (cur?cur.t:""); ta.addEventListener("input",()=>{ dynDraft[key]=ta.value; });
@@ -1453,7 +1463,7 @@ function dynCard(){
     return $("div",{class:"form dyn-card"},
       $("div",{class:"eyebrow",text:"🤝 Our dynamic"}),
       $("h3",{style:"font-size:20px",text: dynDone(me) ? "You're locked in" : "Set up your dynamic"}),
-      $("p",{class:"muted",style:"margin:0;font-size:14px",text: dynDone(me) ? "Your agreement shows up for both of you once you've both finished." : "How he leads, rules, consequences, praise, and aftercare. You each answer privately, then it comes together as one agreement."}),
+      $("p",{class:"muted",style:"margin:0;font-size:14px",text: dynDone(me) ? "Your agreement shows up for both of you once you've both finished." : "How he leads, rules, making it up, praise, us, and aftercare. You each answer privately, then it comes together as one agreement."}),
       $("div",{class:"row",style:"gap:8px"}, $("button",{class:"btn "+(dynDone(me)?"":"primary"),onclick:()=>dynStart("setup"),text: dynDone(me) ? "Edit my answers" : mineN ? `Pick up where you left off (${mineN} of ${total})` : "Start"})));
   }
   const lastRev=Math.max(dGet("a|_rev")||0, dGet("b|_rev")||0, Math.min(dGet("a|_done")||0, dGet("b|_done")||0)), dueRev = Date.now()-lastRev > DYN_REVIEW_DAYS*864e5;
@@ -1500,7 +1510,7 @@ function viewBoundaries(){
   out.push($("div",{class:"form"},
     $("h3",{style:"font-size:20px",text:"Safeword"}),
     $("div",{class:"field"},$("label",{for:"sw",text:"If either of you says it, everything stops"}),swIn),
-    S.settings.safeword ? null : $("p",{class:"muted",style:"margin:0;font-size:13px",text:"Either of you says it, everything stops. No questions, no attitude. The Safeword button on Play also cools the night back down."})));
+    S.settings.safeword ? null : $("p",{class:"muted",style:"margin:0;font-size:13px",text:"Either one of you says it, it stops. Period. The Safeword button on Play cools the night back down too."})));
   /* Where you line up. */
   const items=allItems(), A=k=>answer(me,k), T=k=>answer(other(me),k);
   const both=items.filter(([k])=>["yes","love"].includes(A(k)) && ["yes","love"].includes(T(k)));
@@ -1536,7 +1546,7 @@ function viewBoundaries(){
       rows.push($("p",{class:"muted",style:"margin:0;font-size:13px",text:"Giving and getting are separate. You can be into one and not the other."}));
       for(const [k,name] of g.pairs){ rows.push(answerRow(k+":give",name+" (giving)","")); rows.push(answerRow(k+":get",name+" (getting)","")); keys.push(k+":give",k+":get"); }
     }
-    if(g.parts) for(const part of g.parts){ rows.push(answerRow("body:"+part,part,"",[["love","Love it"],["maybe","Maybe"],["no","No"]])); keys.push("body:"+part); }
+    if(g.parts) for(const part of g.parts){ rows.push(answerRow("body:"+part,part,"",[["love","Love it"],["maybe","Maybe"],["no","Nah"]])); keys.push("body:"+part); }
     const done=keys.filter(k=>answer(me,k)).length;
     out.push(groupBox(g.title,
       $("summary",{},$("span",{style:"font-family:var(--display);font-size:20px",text:g.title}),$("span",{class:"prog"},$("i",{style:`width:${Math.round(done/keys.length*100)}%`})),$("span",{class:"muted",style:"font-size:13px;white-space:nowrap",text:`${done}/${keys.length}`})),
@@ -1553,15 +1563,15 @@ function viewBoundaries(){
 }/* Flirty hellos. On her phone they're what he'd say to her; on his, what she'd say to him. */
 const GREET = {
   her:{
-    morning:["Good morning, beautiful. You were the first thing on my mind.","Morning, gorgeous. Wish I was waking up next to you.","Rise and shine, pretty girl. I already miss you."],
-    day:["Hey pretty girl, you been on my mind all day.","Look who it is. Still the finest woman I know.","Hey beautiful. Just checking that you know you're mine."],
-    evening:["There she is. I been waiting on you all day.","Hey gorgeous. Come tell me about your day.","Evening, beautiful. I saved some energy just for you."],
-    late:["Late night, huh? Come here, I missed you.","You up thinking about me too?","It's late, beautiful. You know what that means."]},
+    morning:["Morning, beautiful. You were the first thing on my mind.","Morning, gorgeous. Wish I was waking up next to you.","Morning, pretty girl. Miss you already."],
+    day:["Hey pretty girl, you been on my mind all day.","Look who finally showed up.","Hey beautiful. Miss you."],
+    evening:["There she is. I been waiting on you all day.","Hey gorgeous. Come tell me about your day.","Hey beautiful. How was today?"],
+    late:["Up late, huh? Come here.","You up thinking about me too?","It's late, beautiful. You know what that means."]},
   him:{
-    morning:["Good morning, handsome. I hope you dreamed about me.","Morning, baby. Wish I was waking up on your chest.","Rise and shine, handsome. You already on my mind."],
-    day:["Hey handsome, you been on my mind all day.","Hey you. Don't work too hard, I need you later.","Look who it is. Still my favorite man."],
-    evening:["There he is. Took you long enough.","Hey baby. Come tell me about your day.","Evening, handsome. I've been waiting on you."],
-    late:["Late night, huh? I've been waiting on you, baby.","You up thinking about me too?","It's late, handsome. Don't be shy now."]}
+    morning:["Morning, handsome. Hope you dreamed about me.","Morning, baby. Wish I was waking up on your chest.","Morning, handsome. You already on my mind."],
+    day:["Hey handsome, you been on my mind all day.","Hey you. Don't work too hard, I need you later.","Look who it is."],
+    evening:["There he is. Took you long enough.","Hey baby. Come tell me about your day.","Hey handsome. Been waiting on you."],
+    late:["Up late, huh? Me too.","You up thinking about me too?","It's late. You know what time it is."]}
 };
 function greeting(){
   const hr=new Date().getHours();
@@ -1625,7 +1635,7 @@ function earnLine(id){ return $("div",{class:"earn",text:EARN[id]}); }
 const WYR = [
   ["A slow dance in the kitchen beats a night out."],["Voice notes are better than texts."],["Falling asleep on the phone counts as a date."],
   ["We should get matching tattoos one day."],["Breakfast in bed beats breakfast out."],["Long distance made us closer, not further."],
-  ["Good morning texts are a must."],["Pet names in public are cute, not corny."],["A beach trip beats a cabin trip."],
+  ["Good morning texts are a must."],["Pet names in public are cute."],["A beach trip beats a cabin trip."],
   ["We'd survive a road trip with no plan."],["We should plan our next trip this month."],["Love is something you show more than say."],
   ["We were always going to end up back together."],["Making up is better than never arguing."],
   ["Morning sex beats night sex."],["Lights on is better than lights off."],["A quickie can be just as good as all night."],
@@ -1634,9 +1644,9 @@ const WYR = [
   ["Toys make it better, not weird.",["toys"]],["Getting tied up sounds fun.",["tied"]],["Hearing your name moaned is the best sound.",["talk"]],
   ["Almost getting caught is a turn on."],["Phone sex counts as real sex.",["talk","self"]],["Giving is just as hot as getting.",["oral"]],["Hair pulling is a yes.",["hair"]]
 ].map(([t,tags],i)=>({id:"s"+i,t,tags:tags||[],sweet:i<14}))
-  .concat(["A long phone call beats a short visit.", "We'd be good at living together.", "Saying sorry first isn't losing.", "Inside jokes are the best part of us.", "We should have a song that's only ours.", "A handwritten letter beats a gift.", "Cooking together on FaceTime counts as a date.", "Sunday is the best day for us.", "We should pray together more.", "Big birthdays beat small ones.", "Surprises are better than plans.", "We fight fair.", "We got a better story than most couples we know.", "Matching outfits are cute, actually.", "Cuddling beats going out.", "We should keep a list of every place we want to go.", "Texting back fast is a love language.", "Holidays should be split between both families.", "Some things we went through apart made us better now.", "Rainy days are for staying in bed.", "We should start a tradition this year.", "Being silly together is underrated.", "We'd win a couples game show.", "Slow mornings beat early starts.", "A good hug fixes most things.", "We should save up for one big trip.", "Staying up too late on the phone is worth being tired.", "Flowers for no reason beat flowers on Valentine's.", "We bring out the best in each other.", "We should live together before we get married."].map((t,i)=>({id:"s"+(30+i),t,tags:[],sweet:true})))
-  .concat([["Kissing is the most underrated part.", []], ["Getting undressed slow beats ripping clothes off.", []], ["Sex in the car is still a vibe.", []], ["Lingerie is a gift for both of us.", []], ["The shower is better than the bed.", []], ["Being woken up for it is a yes.", []], ["Neck kisses are basically cheating.", []], ["Couch beats bed sometimes.", []], ["Leaving marks is hot.", ["rough"]], ["Being praised in the moment hits different.", ["praise"]], ["A little name-calling in the moment is hot.", ["names"]], ["Begging for it is half the fun.", ["beg"]], ["Being made to wait makes it better.", ["denial"]], ["Getting a dirty text at work is the best kind of distraction.", ["talk"]], ["Watching each other on video is hot.", ["self"]], ["A blindfold makes everything feel more.", ["control"]], ["Mirrors in the bedroom are a good idea.", []], ["One of us should be in charge, every time.", ["control"]], ["Toys in public with a remote sounds fun.", ["remote"]], ["A hand around the throat, gentle, is hot.", ["rough"]], ["Spit is hot when it's us.", ["spit"]], ["Giving head is a power move.", ["oral"]], ["A pic of something I'm about to take off beats a full pic.", ["voice", "photos"]], ["A slow strip tease on camera is a yes.", ["photos"]], ["Saying exactly what you want, out loud, is the hottest thing.", ["talk"]], ["Being held down is hot.", ["tied"]], ["Trying something new every month should be the rule.", ["fantasy"]], ["Hotel sex is better than home sex.", []], ["Doing it twice in one night should be normal.", []], ["Makeup sex is the best sex.", []]].map(([t,tags],i)=>({id:"s"+(60+i),t,tags:tags||[],sweet:false})))
-  .concat([["Holding hands still does something to me.", [], true], ["The best part of the night is talking after.", [], true], ["Forehead kisses mean more than people think.", [], true], ["I feel the safest with you.", [], true], ["Falling asleep tangled up is the goal.", [], true], ["Romance should happen on regular days, not just special ones.", [], true], ["Love notes in random places never get old.", [], true], ["Massages should be a regular thing, no reason needed.", [], true], ["Dressing up for each other on a call still counts.", [], true], ["Saying “I'm proud of you” matters as much as “I love you.”", [], true], ["Eye contact during sex is the most intimate thing.", [], false], ["Cuddling after matters as much as the sex.", [], false], ["Saying “I love you” during hits different.", [], false], ["Slow sex is underrated.", [], false], ["Being taken care of after is part of it.", [], false], ["Rough first, soft after is the perfect night.", ["rough"], false], ["Getting held after it gets rough is a must.", ["rough"], false], ["Little check-ins during make it better, not weird.", [], false], ["A long bath together is foreplay.", [], false], ["Whispering is hotter than talking loud.", ["talk"], false]].map(([t,tags,sw],i)=>({id:"s"+(90+i),t,tags:tags||[],sweet:sw})));
+  .concat(["A long phone call beats a short visit.", "We'd be good at living together.", "Saying sorry first isn't losing.", "Inside jokes are the best part of us.", "We should have a song that's only ours.", "A handwritten letter beats a gift.", "Cooking together on FaceTime counts as a date.", "Sunday is the best day for us.", "We should pray together more.", "Big birthdays beat small ones.", "Surprises are better than plans.", "We fight fair.", "We got a better story than most couples we know.", "Matching outfits are cute.", "Cuddling beats going out.", "We should keep a list of every place we want to go.", "Texting back fast is a love language.", "Holidays should be split between both families.", "Some things we went through apart made us better now.", "Rainy days are for staying in bed.", "We should start a tradition this year.", "Being silly together is the best part.", "We'd win a couples game show.", "Slow mornings beat early starts.", "A good hug fixes most things.", "We should save up for one big trip.", "Staying up too late on the phone is worth being tired.", "Flowers for no reason beat flowers on Valentine's.", "We bring out the best in each other.", "We should live together before we get married."].map((t,i)=>({id:"s"+(30+i),t,tags:[],sweet:true})))
+  .concat([["Kissing is the most underrated part.", []], ["Getting undressed slow beats ripping clothes off.", []], ["Sex in the car is still a yes.", []], ["Lingerie is a gift for both of us.", []], ["The shower is better than the bed.", []], ["Being woken up for it is a yes.", []], ["Neck kisses are basically cheating.", []], ["Couch beats bed sometimes.", []], ["Leaving marks is hot.", ["rough"]], ["Being praised in the moment does something to me.", ["praise"]], ["A little name-calling in the moment is hot.", ["names"]], ["Begging for it is half the fun.", ["beg"]], ["Being made to wait makes it better.", ["denial"]], ["Getting a dirty text at work is the best kind of distraction.", ["talk"]], ["Watching each other on video is hot.", ["self"]], ["A blindfold makes everything feel more.", ["control"]], ["Mirrors in the bedroom are a good idea.", []], ["One of us should be in charge, every time.", ["control"]], ["Toys in public with a remote sounds fun.", ["remote"]], ["A hand around the throat, gentle, is hot.", ["rough"]], ["Spit is hot when it's us.", ["spit"]], ["Giving head is a power move.", ["oral"]], ["A pic of something I'm about to take off beats a full pic.", ["voice", "photos"]], ["A slow strip tease on camera is a yes.", ["photos"]], ["Saying exactly what you want, out loud, is the hottest thing.", ["talk"]], ["Being held down is hot.", ["tied"]], ["Trying something new every month should be the rule.", ["fantasy"]], ["Hotel sex is better than home sex.", []], ["Doing it twice in one night should be normal.", []], ["Makeup sex is the best sex.", []]].map(([t,tags],i)=>({id:"s"+(60+i),t,tags:tags||[],sweet:false})))
+  .concat([["Holding hands still does something to me.", [], true], ["The best part of the night is talking after.", [], true], ["Forehead kisses mean more than people think.", [], true], ["I feel the safest with you.", [], true], ["Falling asleep tangled up is the goal.", [], true], ["Romance should happen on regular days, not just special ones.", [], true], ["Love notes in random places never get old.", [], true], ["Massages should be a regular thing, no reason needed.", [], true], ["Dressing up for each other on a call still counts.", [], true], ["Saying “I'm proud of you” matters as much as “I love you.”", [], true], ["Eye contact during sex is the most intimate thing.", [], false], ["Cuddling after matters as much as the sex.", [], false], ["Saying “I love you” during means more.", [], false], ["Slow sex is underrated.", [], false], ["Being taken care of after is part of it.", [], false], ["Rough first, soft after is the perfect night.", ["rough"], false], ["Getting held after it gets rough is a must.", ["rough"], false], ["Little check-ins during make it better, not weird.", [], false], ["A long bath together is foreplay.", [], false], ["Whispering is hotter than talking loud.", ["talk"], false]].map(([t,tags,sw],i)=>({id:"s"+(90+i),t,tags:tags||[],sweet:sw})));
 const gMode = (id,def) => ((S.settings.modes||{})[id]) || def;
 function setMode(id,v){ S.settings=Object.assign({}, S.settings, {modes:Object.assign({}, S.settings.modes||{}, {[id]:v})}); save("settings"); render(); }
 const WYR_SWEET=14;
@@ -2269,7 +2279,7 @@ function enterGame(id){ if(gameStarted(id)) openGame(id); else openSetup(id); }
 function decksBox(){
   const st=S.settings;
   return $("div",{class:"form"},$("h3",{style:"font-size:18px",text:"Card categories"}),
-    $("p",{class:"muted",style:"margin:0;font-size:13px",text:"Turn off anything you're not in the mood for tonight."}),
+    $("p",{class:"muted",style:"margin:0;font-size:13px",text:"Turn off anything you're not feeling tonight."}),
     ...Object.entries(DECKS).filter(([k])=>k!=="jyesno" && k!=="care" && (k!=="irl"||irlOn())).map(([k,d])=>{
       const on=!(st.paused||[]).includes(k);
       const set=()=>{ const keys = k==="yesno" ? ["yesno","jyesno"] : [k]; let pz=(S.settings.paused||[]).filter(x=>!keys.includes(x)); if(on) pz=pz.concat(keys); S.settings=Object.assign({},S.settings,{paused:pz}); save("settings"); render(); };
@@ -2295,7 +2305,7 @@ function viewSetup(){
     const PRE={chill:{name:"Chill",sub:"Slower, sweeter, no After Dark",pace:[4,4,4],off:["dark","yessir"]},classic:{name:"Classic",sub:"3 cards a level, everything on",pace:[3,3,3],off:[]},up:{name:"Turn it up",sub:"Gets spicy fast",pace:[2,2,2],off:[]}};
     const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
     const curP=Object.keys(PRE).find(k=>same(L,PRE[k].pace)&&same(pz.filter(x=>x!=="brat"),PRE[k].off));
-    out.push($("div",{class:"form"},$("h3",{style:"font-size:18px",text:"Tonight's vibe"}),
+    out.push($("div",{class:"form"},$("h3",{style:"font-size:18px",text:"How we feeling"}),
       $("div",{class:"pick-list"},...Object.entries(PRE).map(([k,p])=>$("button",{class:"pick"+(curP===k?" on":""),"aria-pressed":String(curP===k),onclick:()=>{ S.settings=Object.assign({},S.settings,{pace:p.pace.slice(),paused:brat.concat(p.off)}); save("settings"); render(); }},
         $("span",{class:"stack",style:"gap:0;min-width:0;text-align:left"},$("span",{class:"gt-name",style:"font-size:17px",text:p.name}),$("span",{class:"gt-sub",text:p.sub}))))),
       $("details",{class:"g-details",open:openCustomize||!curP},$("summary",{onclick:()=>{ openCustomize=!openCustomize; }, text:"Customize"}), paceBox(), decksBox())),
@@ -2306,7 +2316,7 @@ function viewSetup(){
     const M=MODES[P.id], cur=gMode(P.id,M.def);
     out.push($("div",{class:"form"},$("h3",{style:"font-size:18px",text:M.label}),
       $("div",{class:"seg tight segwrap"},...M.opts.map(([v,l])=>$("button",{"aria-pressed":String(cur===v),onclick:()=>setMode(P.id,v),text:l}))),
-      $("p",{class:"muted",style:"margin:0;font-size:13px",text:`Shared with ${partner}. Anything either of you said No to in Boundaries never comes up.`})));
+      $("p",{class:"muted",style:"margin:0;font-size:13px",text:`Shared with ${partner}. Anything either of you said nah to in Boundaries never comes up.`})));
   }
   out.push($("button",{class:"start",onclick:startSetupGame,text: P.id==="cards"&&nightN()>0&&cardStart===0 ? "Keep going" : "Start"}));
   return out;
@@ -2640,7 +2650,7 @@ function viewHome(){
 /* ---------- aftercare: after the rough stuff, the game slows you down on purpose ----------
    Two intense cards done (rough, spanking, whips, hair, tying up, spit, name-calling, attitude cards) and the next card is aftercare.
    Ending a night that got rough shows a short wind-down, and the next day Home reminds you to check in. */
-const CARE = [{"t": "Check on {you}. “You good?” For real though."}, {"t": "Get some water. Both of y'all."}, {"t": "Get quiet for a second. Tell {you} “I got you.”"}, {"t": "Ask {you}, “What you need right now?”"}, {"t": "Tell {you} your favorite part of tonight."}, {"t": "Just breathe with {you} for a minute. No talking."}, {"t": "Ask {you} if anything was too much. Just hear them out."}, {"r": "tamer", "t": "Tell {brat} she did so good. Tell her what part."}, {"r": "tamer", "t": "Tell {brat} how you'd be holding her right now if you were there.", "m": "phone"}, {"r": "tamer", "t": "Pull {brat} close. Rub where you got rough.", "m": "irl"}, {"r": "tamer", "t": "Ask {brat} what made her feel safe tonight."}, {"r": "brat", "t": "Check on {tamer}. Running things takes a lot. Ask him how he's doing."}, {"r": "brat", "t": "Thank {tamer} for taking care of you tonight."}, {"r": "brat", "t": "Tell {tamer} he did good. He needs to hear that too."}, {"t": "Don't hang up yet. Stay on the line a little, even if nobody's talking.", "m": "phone"}, {"t": "Talk about something regular for a minute. Laugh a little.", "m": "phone"}, {"t": "Get under a blanket together.", "m": "irl"}, {"t": "Shower together. No sex. Just take care of each other.", "m": "irl"}];
+const CARE = [{"t": "Check on {you}. “You good?” For real though."}, {"t": "Go get some water. Both of you."}, {"t": "Get quiet for a second. Tell {you} “I got you.”"}, {"t": "Ask {you}, “What you need right now?”"}, {"t": "Tell {you} your favorite part of tonight."}, {"t": "Just breathe with {you} for a minute. No talking."}, {"t": "Ask {you} if anything was too much. Just hear them out."}, {"r": "tamer", "t": "Tell {brat} she did so good. Tell her what part."}, {"r": "tamer", "t": "Tell {brat} how you'd be holding her right now if you were there.", "m": "phone"}, {"r": "tamer", "t": "Pull {brat} close. Rub where you got rough.", "m": "irl"}, {"r": "tamer", "t": "Ask {brat} what made her feel safe tonight."}, {"r": "brat", "t": "Check on {tamer}. Running things takes a lot. Ask him how he's doing."}, {"r": "brat", "t": "Thank {tamer} for taking care of you tonight."}, {"r": "brat", "t": "Tell {tamer} he did good. He needs to hear that too."}, {"t": "Don't hang up yet. Stay on the line a little, even if nobody's talking.", "m": "phone"}, {"t": "Talk about something regular for a minute. Laugh a little.", "m": "phone"}, {"t": "Get under a blanket together.", "m": "irl"}, {"t": "Shower together. No sex. Just take care of each other.", "m": "irl"}];
 const INTENSE = new Set(["rough","spank","whip","tied","hair","spit","names","brat"]);
 const isIntense = c => !!c && c.deck!=="care" && c.kind!=="ask" && (c.tags||[]).some(t=>INTENSE.has(t));
 const CARE_EVERY = 2;
@@ -2658,7 +2668,7 @@ function careGuide(){
   const d=$("details",{class:"form fold care-guide",open:careGuideOpen},
     $("summary",{},$("span",{class:"stack",style:"gap:2px"},$("span",{class:"fold-t",text:"🫶 Aftercare 101"}),$("span",{class:"muted",style:"font-size:13px",text:"Taking care of each other after it gets rough"}))),
     $("div",{class:"fold-body"},
-      sec("What it is","Aftercare is how y'all take care of each other after it gets rough. It's part of it, not extra."),
+      sec("What it is","Aftercare is how you take care of each other after it gets rough. It's part of it, not extra."),
       sec("Why it matters","Rough stuff gets your adrenaline going. When it wears off, either of you can crash a little: tired, quiet, emotional, sometimes a little low the next day. That's called drop. It's normal, and it can hit him too."),
       sec("What helps","Water. A snack. Being held. Hearing “you did so good” or “I got you.” Talking about it, or just being quiet together. Everybody's different, so ask."),
       sec("On the phone","Don't hang up right away. Get soft. Ask each other what you need. Send a voice note before bed, and text in the morning."),
@@ -2673,7 +2683,7 @@ function careWindDown(){
   showMoment("🫶","Before you go","Take care of each other","Get some water, ask “you good?”, say your favorite part of tonight, and stay on a little.",9000);
 }
 const JAR_CAP = 50;
-const JAR_MS = [[10,"Ten nights in. This is turning into a habit 😏"],[25,"25 nights. Look at y'all."],[50,"50 nights. That jar is full. Starting you a new one."],[75,"75 nights and still choosing each other."],[100,"100 nights. That's love, period."],[150,"150 nights. Y'all are not playing."],[200,"200 nights together."],[365,"365 nights. A whole year of us."]];
+const JAR_MS = [[10,"10 nights. This a habit now."],[25,"25 nights. Look at us."],[50,"50 nights. Jar's full. New one."],[75,"75 nights. Still choosing each other."],[100,"100 nights. That's us."],[150,"150 nights. We not playing."],[200,"200 nights together."],[365,"365 nights. A whole year of us."]];
 const JAR_COLORS = ["#f4a6bf","#e0609a","#f9cdd8","#c8a96b","#ff8fb1","#d94f86"];
 function jarSVG(n, fresh){
   const full = n>0 && n%JAR_CAP===0, inJar = n===0 ? 0 : (full ? JAR_CAP : n%JAR_CAP);
@@ -2755,7 +2765,7 @@ function cardFace(){
     const info=$("div",{class:"back-info"},$("div",{class:"back-lv",text:`${LEVEL_EMOJI[li]} ${lv.name} · card ${n+1} · ${per} ♥ a card`}), nextPieceBar());
     return up===me ? $("div",{class:"card back"},$("div",{class:"text",text:"Draw when you're ready."}),$("div",{class:"muted",text:`${nm(other(me))} is waiting on you 😏`}),info)
       : $("div",{class:"card back"},$("div",{class:"text",text:`Waiting on ${nm(up)}…`}),$("div",{class:"muted",text:"Their card shows up here the moment they draw."}),info); }
-  if(!c.done && me && S.live.by!==me) return $("div",{class:"card back"},$("div",{class:"eyebrow",style:"color:var(--amber)",text:nm(S.live.by)+" drew a card"}),$("div",{class:"text",text:"Listen up. "+nm(S.live.by)+" is reading it to you."}),$("div",{class:"muted",text:"You'll see it once it's done."}));
+  if(!c.done && me && S.live.by!==me) return $("div",{class:"card back"},$("div",{class:"eyebrow",style:"color:var(--amber)",text:nm(S.live.by)+" drew a card"}),$("div",{class:"text",text:""+nm(S.live.by)+" is reading it to you."}),$("div",{class:"muted",text:"You'll see it once it's done."}));
   const key=c.id+"#"+S.live.n; const fl = key!==lastCardKey; lastCardKey=key;
   const lv=heatFor(Math.max(1,S.live.n||nightN())), li=HEAT.indexOf(lv);
   return $("div",{class:"card"+(fl?" flip":"")+(c.done?" done":""),style:`--dc:${DECKS[c.deck].color}`},
@@ -2901,28 +2911,43 @@ const WIZ = {
     game:"Tell {you} what a good job they did tonight. Be specific."},
   names:{q:"Are you into being called dirty names?",
     what:"Nasty names said in the heat of the moment, the kind you'd never say outside the bedroom. It's kind of the opposite of praise, and plenty of people love one and not the other.",
-    tip:"If you're a Yes or a Maybe, say out loud which words are fine and which ones are off the table."},
+    tip:"If it's a yes or maybe, say which words are cool and which ones aren't."},
   photos:{q:"Are you okay sending and getting spicy pictures?",
     what:"Photos sent during the game that the other person keeps on their phone.",
-    tip:"Once it's sent, it lives on their phone. You can say Yes to pictures but No to your face being in them, and you can always ask for one to be deleted."},
+    tip:"Once it's sent, it's on their phone. You can say yes to pics and no to your face, and you can always ask them to delete one."},
   voice:{q:"Are you okay sending voice notes?",
     what:"Recordings they can play back later, like a whisper, a moan, or you telling them what you want.",
-    tip:"Same as pictures: once it's sent, they have it."},
+    tip:"Same as pics. Once it's sent, they have it."},
   control:{q:"Do you like one person taking the lead while the other follows?",
     what:"One of you gives the directions: what to do, what to touch, how slow to go. The other one follows. You can take turns being in charge.",
     game:"For the next two minutes, {you} follows your instructions. Nothing else."},
-  "brat:q1":{q:"Do you like it when {brat} gets a little mouthy with you?",
+  "praise@t":{q:"You like being praised in the moment?",
+    what:"Hearing you did good. Being told how good you make her feel. Some people melt, some people cringe.",
+    game:"Tell {you} exactly what you loved about tonight. Be specific."},
+  "beg@t":{q:"You like making her beg, or ask first?",
+    what:"She doesn't get it until you say so. Asking nice, or begging.",
+    game:"Make {you} ask for it. See if it was good enough."},
+  "denial@t":{q:"You into edging, or making her wait?",
+    what:"Getting her right to the edge, then stopping. Or she doesn't finish until you say so. It builds.",
+    game:"Take {you} to the edge. She doesn't finish till you say."},
+  slow:{q:"You like it slow?",what:"No rushing. Taking your time with each other, start to finish.",game:"Walk {you} through a whole night together, minute by minute. Go slow."},
+  eyes:{q:"Eye contact the whole time?",what:"Looking at each other while it's happening. Some people love it, some people get shy.",game:""},
+  after:{q:"You want to be taken care of after?",what:"Held, checked on, talked to, whatever you need once it's over. Especially after it gets rough.",game:"After. Tell {you} three things you loved about tonight."},
+  watch:{q:"Watching each other on video?",what:"Cameras on while you both get into it. It's just between you two.",tip:"Same as pics. Screen recording is a no unless you both say yes."},
+  role:{q:"Role play?",what:"Being somebody else for a night. Strangers, a costume, a whole story. As serious or as silly as you want.",game:""},
+  choke:{q:"A hand on the throat?",what:"Gentle. Holding, not squeezing. Some people love it, some people it's a hard no.",tip:"Sides only, never press the front. Light and short, and let go the second they tap."},
+  "brat:q1":{q:"You like it when {brat} gets a little mouthy with you?",
     what:"Talking slick, teasing you, giving you a hard time on purpose. Playful, never for real.",
     game:"Make {brat} say “please” properly before anyone draws another card."},
-  "brat:q2":{q:"When she pushes your buttons on purpose, do you like putting her back in line?",
-    what:"Calling her out, making her ask nicely, or handing her a little consequence you pick. Your call how.",
-    game:"{brat} doesn't get to talk for the next two minutes. Only “yes sir.”"},
-  "brat:q3":{q:"Would you want to be the one who sets the rules sometimes?",
-    what:"Little rules for a night, like no talking back. If she breaks one, she owes you something you pick.",
-    game:"Text {brat} three rules for the rest of tonight."},
+  "brat:q2":{q:"When she's giving you a hard time on purpose, you like being the one who handles it?",
+    what:"Calling her out, making her ask nice, or making her make it up to you. Your call how.",
+    game:"{brat} only gets to say “yes” for the next two minutes. Ask her whatever you want."},
+  "brat:q3":{q:"You'd want to set the rules sometimes?",
+    what:"Little rules for a night, like no talking back. If she slips, she owes you one.",
+    game:"Text {brat} three little rules for tonight."},
   brat:{q:"Are you into brat and tamer play?",
     what:"{brat} plays the brat: talking back, teasing, breaking little rules on purpose. {tamer} plays the tamer: calling her out and handing out playful consequences. It's a game you're both in on.",
-    tip:"This is the one where a safeword matters most. You can set yours at the top of Boundaries."},
+    tip:"This is where the safeword matters most. Set it at the top of Boundaries."},
   beg:{q:"Do you like begging, or being made to ask permission?",
     what:"Not doing anything until the other person says you can. Asking nicely, or begging, before you get what you want.",
     game:"Beg {you} for what you want, and let them decide if it was good enough."},
@@ -2933,16 +2958,16 @@ const WIZ = {
     what:"Being handled with some force, like grabbing, pinning you down, or pulling you in close hard. The next few questions break rough play down, so you can say Yes to some and No to others."},
   spank:{q:"How do you feel about spanking?",
     what:"Smacks with a hand, usually on the butt or thighs. It can go from playful taps to something that really stings. This covers giving and getting.",
-    tip:"Stick to the fleshy spots like the butt and upper thighs. Stay away from the lower back, where the kidneys are, and the spine."},
+    tip:"Butt and thighs. Not the lower back, not the spine."},
   whip:{q:"How about whips or floggers?",
     what:"A flogger has lots of soft strands and feels more like a heavy thud. A whip or riding crop is thinner and stings more. Both usually go on the butt, thighs or upper back.",
-    tip:"Start light and build up slowly. Same safe spots as spanking."},
+    tip:"Start light. Same spots as spanking."},
   hair:{q:"How do you feel about hair pulling?",
     what:"Grabbing a handful of hair close to the scalp and pulling gently, usually to tilt the head back or guide it.",
-    tip:"Grab close to the scalp, not the ends, so it pulls evenly. Speak up about any braids, extensions or wigs you don't want touched."},
+    tip:"Grab close to the scalp, not the ends. Say if your hair's done and off limits."},
   tied:{q:"How about being tied up or held down?",
     what:"Wrists held over your head, or tied with something soft like a scarf, a belt or cuffs, so you can't move much.",
-    tip:"Never leave someone alone while they're tied up. Keep scissors close by, check that hands aren't going numb, and keep anything tight away from the neck."},
+    tip:"Don't leave the room while they're tied. Keep scissors close, check their hands aren't going numb, and nothing tight near the neck."},
   spit:{q:"How do you feel about spit?",
     what:"Spitting on your partner or in their mouth during sex. Some people find it really hot, and some people it's a hard no for, so it gets its own question."},
   toys:{q:"Do you want to use toys together?",
@@ -2950,7 +2975,7 @@ const WIZ = {
     game:"Grab a toy. {you} tells you exactly how to use it, step by step."},
   plugs:{q:"How about butt plugs?",
     what:"A small toy that stays inside your butt for a while, often worn during a game or while you do something else.",
-    tip:"Only use toys with a wide flared base, use plenty of lube, and start small.",
+    tip:"Flared base only. Lots of lube. Start small.",
     game:"Put your plug in. It stays in until {you} says it can come out."},
   remote:{q:"How about remote-control toys?",
     what:"Toys that connect to an app on the other person's phone, so they can control the vibration from anywhere. They're made for long distance.",
@@ -2962,15 +2987,16 @@ const WIZ = {
     what:"Using your mouth on your partner's private parts."},
   rim:{q:"How do you feel about eating ass?",
     what:"Using your mouth and tongue on your partner's butt. Plenty of people love giving it and not getting it, or the other way around, so you answer each one.",
-    tip:"Showering right before makes everybody more comfortable."},
+    tip:"Shower first. Everybody's more relaxed."},
   anal:{q:"How do you feel about anal?",
     what:"Anything going inside the butt: fingers, toys or sex.",
-    tip:"Go slow, use lots of lube, and stop if it hurts. Always wash up before going from the butt to anywhere else."}
+    tip:"Slow, lots of lube, stop if it hurts. Wash up before going anywhere else."}
 };
 const WIZ_GROUP = {
+  "Close":{e:"💕", t:"Close", d:"The slow stuff. Starting here on purpose."},
   "Talk":{e:"🗣️", t:"Say it out loud", d:"Dirty talk, fantasies, what you call each other, and the pics and voice notes you send."},
   "Power":{e:"👑", t:"Who's in charge", d:"Taking control, following orders, a little attitude, begging, and being made to wait."},
-  "Rough play":{e:"🖐️", t:"A little rough", d:"Spanking, hair pulling, being held down. Yes to some, no to others. Totally fine."},
+  "Rough play":{e:"🖐️", t:"A little rough", d:"Spanking, hair pulling, being held down. Yes to some, no to others. That's fine."},
   "Toys and touch":{e:"🎛️", t:"Toys and playing solo", d:"Toys, plugs, the remote in their hands, and touching yourself while they listen."},
   "Giving and getting":{e:"🔄", t:"Giving and getting", d:"Oral and more. Asked both ways, because loving to give doesn't mean loving to get."},
   "Body":{e:"🗺️", t:"Your body map", d:"Tap where you love attention, and where they should leave alone."}
@@ -3005,7 +3031,7 @@ function wizStart(){
   else { const fo=st.findIndex(x=>["item","pair","body"].includes(x.t) && !stepDone(x)); wiz = (fo<=2) ? 0 : fo; }
   render(); window.scrollTo(0,0);
 }
-function wizGo(i){ const n=wizSteps().length; wiz=Math.max(0,Math.min(n-1,i)); lsSet("ftl_wiz",wiz); if(wiz===n-1 && !bDone(me)){ lockIn(); return window.scrollTo(0,0); } render(); window.scrollTo(0,0); }
+function wizGo(i){ const n=wizSteps().length; wiz=Math.max(0,Math.min(n-1,i)); lsSet("ftl_wiz",wiz); if(wiz===n-1 && !bDone(me)){ if(!allItems().some(([k])=>answer(me,k))){ wiz=1; lsSet("ftl_wiz",wiz); toast("Answer a few first."); render(); return window.scrollTo(0,0); } lockIn(); return window.scrollTo(0,0); } render(); window.scrollTo(0,0); }
 function wizExit(){ wiz=null; lsSet("ftl_wiz",null); render(); window.scrollTo(0,0); }
 function wizAnswer(k,v){
   const b=JSON.parse(JSON.stringify(S.boundaries||{a:{},b:{},custom:[]}));
@@ -3033,7 +3059,7 @@ function viewWizard(){
         $("div",{},$("b",{text:"🤔 Maybe:"})," curious, but talk first. Those cards come with a check-in."),
         $("div",{},$("b",{text:"🚫 Nah:"})," it never comes up. No explaining.")),
       $("p",{class:"wp muted",text:`Nobody sees your answers until you both finish. Then you see where you line up, at the same time. Change anything, anytime.`}),
-      $("button",{class:"btn primary wbig",onclick:()=>wizGo(1),text:"Let's get into it"}));
+      $("button",{class:"btn primary wbig",onclick:()=>wizGo(1),text:"Start"}));
   } else if(s.t==="group"){
     const G=WIZ_GROUP[s.g.title]||{e:"✨",t:s.g.title,d:""}, gi=TOPIC_GROUPS.indexOf(s.g), names=(s.g.items||[]).map(x=>topicLabel(x[0],x[1])[0]).concat((s.g.pairs||[]).map(x=>x[1])), cnt=(s.g.items||[]).length+((s.g.items||[]).some(x=>x[0]==="brat")&&isTamer()?2:0)+(s.g.pairs||[]).length+(s.g.parts?1:0);
     card.push($("div",{class:"chap"},
@@ -3043,9 +3069,9 @@ function viewWizard(){
       $("p",{class:"wp",style:"text-align:center",text:G.d}),
       names.length ? $("div",{class:"chips",style:"justify-content:center"},...names.map(n=>$("span",{class:"chip",text:n}))) : null,
       $("div",{class:"muted",style:"font-size:13px;text-align:center",text: s.g.parts ? `${s.g.parts.length} spots, one tap each` : `${cnt} quick question${cnt===1?"":"s"}`})),
-      $("div",{class:"wnav"}, wiz>0 ? $("button",{class:"btn ghost",onclick:()=>wizGo(wiz-1),text:"Back"}) : $("span",{}), $("button",{class:"btn primary",onclick:()=>wizGo(wiz+1),text:"Let's go"})));
+      $("div",{class:"wnav"}, wiz>0 ? $("button",{class:"btn ghost",onclick:()=>wizGo(wiz-1),text:"Back"}) : $("span",{}), $("button",{class:"btn primary",onclick:()=>wizGo(wiz+1),text:"Go"})));
   } else if(s.t==="item"){
-    const w=WIZ[s.k]||{q:s.name+"?",what:""}, cur=answer(me,s.k);
+    const w=(isTamer()&&WIZ[s.k+"@t"])||WIZ[s.k]||{q:s.name+"?",what:""}, cur=answer(me,s.k);
     card.push($("div",{class:"eyebrow",text:`${(WIZ_GROUP[s.g]||{}).e||""} ${s.name}`}),$("h2",{class:"wq",text:wfill(w.q)}),
       w.what?$("p",{class:"wp",text:wfill(w.what)}):null,
       w.game?$("div",{class:"wgame"},$("span",{class:"eyebrow",text:"A card it could unlock"}),$("span",{text:wfill(w.game)})):null,
@@ -3064,14 +3090,14 @@ function viewWizard(){
       row("give","Giving it"),row("get","Getting it"),nav(stepDone(s)?"Next":"Skip for now"));
   } else if(s.t==="body"){
     card.push($("div",{class:"eyebrow",text:"🗺️ Body"}),$("h2",{class:"wq",text:"Where do you love attention?"}),
-      $("p",{class:"wp",text:"Spot by spot. Love it: pay attention there. Maybe: depends on the mood. No: leave it alone."}),
-      ...s.g.parts.map(p=>answerRow("body:"+p,p,"",[["love","Love it"],["maybe","Maybe"],["no","No"]])),
+      $("p",{class:"wp",text:"Spot by spot. Love it: pay attention there. Maybe: depends on the mood. Nah: leave it alone."}),
+      ...s.g.parts.map(p=>answerRow("body:"+p,p,"",[["love","Love it"],["maybe","Maybe"],["no","Nah"]])),
       nav());
   } else if(s.t==="custom"){
     const custom=((S.boundaries||{}).custom||[]);
     const addIn=$("input",{id:"wizNew",placeholder:"For example: hickeys, role play as strangers",maxlength:"60"});
     card.push($("div",{class:"eyebrow",text:"Almost done"}),$("h2",{class:"wq",text:"Anything we missed?"}),
-      $("p",{class:"wp",text:"Anything else that's just y'all? Add it. You'll both answer it."}),
+      $("p",{class:"wp",text:"Missing something? Add it. You both answer it."}),
       ...custom.map(c=>answerRow("c:"+c.id,c.name,"")),
       $("form",{class:"row",onsubmit:e=>{e.preventDefault(); const t=addIn.value.trim(); if(!t) return; const b=JSON.parse(JSON.stringify(S.boundaries||{a:{},b:{}})); b.custom=(b.custom||[]).concat({id:Date.now().toString(36),name:t.slice(0,60)}); S.boundaries=b; save("boundaries"); render();}},
         $("div",{style:"flex:1;min-width:0"},addIn),$("button",{class:"btn primary",type:"submit",text:"Add"})),
@@ -3091,7 +3117,7 @@ function viewWizard(){
 
 /* ---------- level-up moments ---------- */
 const LEVEL_EMOJI = ["🎶","💕","🌙","🔥"];
-const LEVEL_LINE = ["Tonight starts here. Ease into it.","The flirting starts now.","Things are turning up.","Grown and spicy. No skipping."];
+const LEVEL_LINE = ["Easy start.","Flirting now.","Getting warmer.","No skipping from here."];
 function checkLevelUp(){
   const n=nightN(); if(!n || !room_ok()) return;
   /* Level screens belong to Pillow Talk: only show them on Play, never over the boundaries walkthrough or another tab.
@@ -3737,8 +3763,8 @@ function viewOnboard(){
   if(ob===0){
     const logo=$("div",{class:"logo",style:"width:120px;height:120px;align-self:center"}); logo.innerHTML=LOGO_SVG;
     c.push(logo,$("h2",{class:"wq",style:"text-align:center",text:"For the Lovers"}),
-      $("p",{class:"wp",style:"text-align:center",text:`Game night for ${nm("a")} and ${nm("b")}. However many miles.`}),
-      next("Let's get it"));
+      $("p",{class:"wp",style:"text-align:center",text:`Just for ${nm("a")} and ${nm("b")}.`}),
+      next("Start"));
   } else if(ob===1){
     c.push($("h2",{class:"wq",text:"Whose phone is this?"}),
       $("div",{class:"wans"},["a","b"].map(k=>$("button",{class:"wbtn wb-yes","aria-pressed":String(me===k),onclick:()=>{me=k;lsSet("ah_me",k);obGo(2);},text:`I'm ${nm(k)}`}))));
@@ -3752,16 +3778,16 @@ function viewOnboard(){
   } else if(ob===3){
     const swIn=$("input",{id:"obSw",value:S.settings.safeword||"",placeholder:"Something you'd never say by accident",maxlength:"40"});
     c.push($("h2",{class:"wq",text:"Pick a safeword"}),
-      $("p",{class:"wp",text:"Either of you says it, everything stops. No questions, no attitude."}),
-      $("div",{class:"field"},$("label",{for:"obSw",text:"Y'all share one"}),swIn),
+      $("p",{class:"wp",text:"Either one of you says it, it stops. Period."}),
+      $("div",{class:"field"},$("label",{for:"obSw",text:"You share one"}),swIn),
       next("Next",()=>{ const v=swIn.value.trim(); if(v!==(S.settings.safeword||"")){ S.settings=Object.assign({},S.settings,{safeword:v.slice(0,40)}); save("settings"); } obGo(4); }),back());
   } else if(ob===4){
     c.push($("h2",{class:"wq",text:"What you into?"}),
       $("p",{class:"wp",text:`Yes, maybe or nah on each thing. If it's a nah for either of you, it never comes up. Nobody sees your answers until you both finish.`}),
-      next("Let's do it",()=>{ lsSet("ftl_onboarded",true); ob=0; tab="limits"; wizStart(); }),
+      next("Ok",()=>{ lsSet("ftl_onboarded",true); ob=0; tab="limits"; wizStart(); }),
       $("button",{class:"btn ghost",style:"align-self:center",onclick:()=>obGo(5),text:"Later"}),back());
   } else {
-    c.push($("div",{class:"lu-emoji",style:"text-align:center",text:"💕"}),$("h2",{class:"wq",style:"text-align:center",text:"You're all set"}),
+    c.push($("div",{class:"lu-emoji",style:"text-align:center",text:"💕"}),$("h2",{class:"wq",style:"text-align:center",text:"That's it"}),
       pushHereOn() ? null : $("button",{class:"btn",style:"align-self:center",onclick:()=>pushEnable(),text:"🔔 Turn on alerts"}),
       $("p",{class:"wp muted",style:"text-align:center;font-size:14px",text:"Tip: add it to your Home Screen so it opens like an app."}),
       next("Start game night",()=>{ obDone("play"); }),
